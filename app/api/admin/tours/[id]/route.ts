@@ -42,6 +42,7 @@ export async function PATCH(
               latitude: s.latitude,
               longitude: s.longitude,
               durationMinutes: s.durationMinutes ?? null,
+              entryFeeEur: s.entryFeeEur ?? null,
               imageUrl: s.imageUrl ?? null,
               translations: s.translations,
             })),

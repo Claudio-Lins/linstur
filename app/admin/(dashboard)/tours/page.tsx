@@ -19,7 +19,16 @@ export default async function AdminToursPage() {
     weatherCity: t.weatherCity,
     coverImageUrl: t.coverImageUrl,
     translations: t.translations,
-    stops: t.stops,
+    stops: t.stops.map((s) => ({
+      id: s.id,
+      order: s.order,
+      latitude: s.latitude,
+      longitude: s.longitude,
+      durationMinutes: s.durationMinutes,
+      entryFeeEur: s.entryFeeEur !== null ? s.entryFeeEur.toString() : null,
+      imageUrl: s.imageUrl,
+      translations: s.translations,
+    })),
     pricingTiers: t.pricingTiers.map((tier) => ({
       id: tier.id,
       order: tier.order,

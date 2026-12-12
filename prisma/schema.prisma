@@ -134,6 +134,7 @@ model TourStop {
   latitude        Float
   longitude       Float
   durationMinutes Int?
+  entryFeeEur     Decimal? @db.Decimal(10, 2)
   imageUrl        String?
   // Multi-language JSONB: { pt: { name, shortDescription, details }, en: {...}, es: {...} }
   translations Json

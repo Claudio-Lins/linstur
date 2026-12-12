@@ -18,6 +18,7 @@ interface StopDraft {
   latitude: number;
   longitude: number;
   durationMinutes: string;
+  entryFeeEur: string;
   imageUrl: string;
   translations: Record<
     SupportedLocale,
@@ -47,6 +48,7 @@ export interface AdminTourItem {
     latitude: number;
     longitude: number;
     durationMinutes: number | null;
+    entryFeeEur: string | null;
     imageUrl: string | null;
     translations: unknown;
   }>;
@@ -96,6 +98,7 @@ function emptyDraft(): TourDraft {
         latitude: 38.7223,
         longitude: -9.1393,
         durationMinutes: "",
+        entryFeeEur: "",
         imageUrl: "",
         translations: {
           pt: { name: "Lisboa (Partida)", shortDescription: "", details: "" },
@@ -156,6 +159,7 @@ function toDraft(tour: AdminTourItem): TourDraft {
       latitude: s.latitude,
       longitude: s.longitude,
       durationMinutes: s.durationMinutes !== null ? String(s.durationMinutes) : "",
+      entryFeeEur: s.entryFeeEur !== null ? String(s.entryFeeEur) : "",
       imageUrl: s.imageUrl ?? "",
       translations: {
         pt: {
@@ -250,6 +254,8 @@ export function ToursManager({ initialTours }: { initialTours: AdminTourItem[] }
         longitude: s.longitude,
         durationMinutes:
           s.durationMinutes.trim() !== "" ? Number(s.durationMinutes) : null,
+        entryFeeEur:
+          s.entryFeeEur.trim() !== "" ? Number(s.entryFeeEur) : null,
         imageUrl: s.imageUrl.trim() || null,
         translations: {
           pt: s.translations.pt,
@@ -618,6 +624,7 @@ export function ToursManager({ initialTours }: { initialTours: AdminTourItem[] }
                           latitude: 38.7223,
                           longitude: -9.1393,
                           durationMinutes: "60",
+                          entryFeeEur: "",
                           imageUrl: "",
                           translations: {
                             pt: { name: "", shortDescription: "", details: "" },
@@ -712,6 +719,19 @@ export function ToursManager({ initialTours }: { initialTours: AdminTourItem[] }
                       onChange={(e) => {
                         const next = [...editing.stops];
                         next[idx] = { ...stop, durationMinutes: e.target.value };
+                        setEditing({ ...editing, stops: next });
+                      }}
+                      className="rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-xs text-white"
+                    />
+                    <input
+                      type="number"
+                      min={0}
+                      step="0.5"
+                      placeholder="Entrada EUR (0 = grátis)"
+                      value={stop.entryFeeEur}
+                      onChange={(e) => {
+                        const next = [...editing.stops];
+                        next[idx] = { ...stop, entryFeeEur: e.target.value };
                         setEditing({ ...editing, stops: next });
                       }}
                       className="rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-xs text-white"

@@ -11,6 +11,7 @@ export interface MapStopItem {
   latitude: number;
   longitude: number;
   durationMinutes: number | null;
+  formattedEntryFee: string | null;
   imageUrl: string | null;
   name: string;
   shortDescription: string;
@@ -43,6 +44,10 @@ function buildPopupHtml(stop: MapStopItem, stopPrefix: string): string {
     ? `<span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:9999px;background:rgba(252,211,77,0.16);color:#fcd34d;font-weight:600;">⏱ ${escapeHtml(durationText)}</span>`
     : "";
 
+  const entryFeeBadge = stop.formattedEntryFee
+    ? `<div style="margin-top:6px;display:inline-block;padding:2px 8px;border-radius:9999px;background:rgba(16,185,129,0.16);color:#6ee7b7;font-size:11px;font-weight:600;">🎟 ${escapeHtml(stop.formattedEntryFee)}</div>`
+    : "";
+
   return `
     <div style="min-width:210px;max-width:250px;font-family:sans-serif;">
       ${imgBlock}
@@ -58,6 +63,7 @@ function buildPopupHtml(stop: MapStopItem, stopPrefix: string): string {
           ? `<div style="font-size:12px;line-height:1.4;color:#d4d4d8;">${escapeHtml(stop.shortDescription)}</div>`
           : ""
       }
+      ${entryFeeBadge}
     </div>
   `;
 }

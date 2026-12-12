@@ -47,6 +47,9 @@ export interface UiDictionary {
   myBookingsEmpty: string;
   myBookingsLoginPrompt: string;
   viewTour: string;
+  freeEntry: string;
+  entryFeePrefix: string;
+  ticketsNotIncludedNote: string;
   statusLabels: Record<"NEW" | "CONTACTED" | "CONFIRMED" | "ARCHIVED", string>;
 }
 
@@ -98,6 +101,10 @@ const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
     myBookingsEmpty: "Ainda não encontrámos solicitações associadas ao seu e-mail.",
     myBookingsLoginPrompt: "Entre com a sua conta Google para visualizar as suas solicitações de passeio.",
     viewTour: "Ver passeio",
+    freeEntry: "Entrada gratuita",
+    entryFeePrefix: "Entrada:",
+    ticketsNotIncludedNote:
+      "* Ingressos de monumentos, museus e vinícolas não estão incluídos no valor do veículo.",
     statusLabels: {
       NEW: "Recebido",
       CONTACTED: "Em contacto",
@@ -152,6 +159,10 @@ const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
     myBookingsEmpty: "No tour requests found for your email yet.",
     myBookingsLoginPrompt: "Sign in with your Google account to view your tour requests.",
     viewTour: "View tour",
+    freeEntry: "Free entry",
+    entryFeePrefix: "Ticket:",
+    ticketsNotIncludedNote:
+      "* Entrance tickets for monuments, museums and wineries are not included in the vehicle rate.",
     statusLabels: {
       NEW: "Received",
       CONTACTED: "In contact",
@@ -206,6 +217,10 @@ const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
     myBookingsEmpty: "Aún no encontramos solicitudes asociadas a su correo.",
     myBookingsLoginPrompt: "Inicie sesión con Google para ver sus solicitudes de tour.",
     viewTour: "Ver tour",
+    freeEntry: "Entrada gratuita",
+    entryFeePrefix: "Entrada:",
+    ticketsNotIncludedNote:
+      "* Las entradas a monumentos, museos y bodegas no están incluidas en la tarifa del vehículo.",
     statusLabels: {
       NEW: "Recibido",
       CONTACTED: "En contacto",

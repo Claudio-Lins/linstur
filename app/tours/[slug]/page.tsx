@@ -58,12 +58,28 @@ async function TourDetailContent({
       locale,
       stopLocaleContentSchema,
     );
+
+    let formattedEntryFee: string | null = null;
+    if (stop.entryFeeEur !== null) {
+      const feeNum = Number(stop.entryFeeEur);
+      formattedEntryFee =
+        feeNum <= 0
+          ? dict.freeEntry
+          : `${dict.entryFeePrefix} ${formatPriceFromEur(
+              feeNum,
+              currency,
+              ratesPayload.rates,
+              locale,
+            )}`;
+    }
+
     return {
       id: stop.id,
       order: stop.order,
       latitude: stop.latitude,
       longitude: stop.longitude,
       durationMinutes: stop.durationMinutes,
+      formattedEntryFee,
       imageUrl: stop.imageUrl,
       name: content?.name ?? `${dict.mapStopPrefix} ${stop.order}`,
       shortDescription: content?.shortDescription ?? "",
