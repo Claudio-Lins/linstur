@@ -62,15 +62,14 @@ async function TourDetailContent({
     let formattedEntryFee: string | null = null;
     if (stop.entryFeeEur !== null) {
       const feeNum = Number(stop.entryFeeEur);
-      formattedEntryFee =
-        feeNum <= 0
-          ? dict.freeEntry
-          : `${dict.entryFeePrefix} ${formatPriceFromEur(
-              feeNum,
-              currency,
-              ratesPayload.rates,
-              locale,
-            )}`;
+      if (feeNum > 0) {
+        formattedEntryFee = `${dict.entryFeePrefix} ${formatPriceFromEur(
+          feeNum,
+          currency,
+          ratesPayload.rates,
+          locale,
+        )}`;
+      }
     }
 
     return {
