@@ -88,7 +88,8 @@ export async function sendBookingInquiryEmails(
 
   const resend = new Resend(apiKey);
   const from = process.env.RESEND_FROM_EMAIL ?? "Linstour <onboarding@resend.dev>";
-  const adminEmail = process.env.LINSTOUR_ADMIN_EMAIL ?? "admin@linstour.pt";
+  const adminEmail =
+    process.env.LINSTOUR_ADMIN_EMAIL ?? "linsturportugal@gmail.com";
   const dateStr = payload.preferredDate.toISOString().split("T")[0];
 
   const adminHtml = `
