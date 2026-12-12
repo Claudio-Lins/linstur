@@ -55,3 +55,17 @@ export function getLocalizedField<T extends Record<string, unknown>>(
 
   return null;
 }
+
+/**
+ * Formata a duração de uma paragem em minutos para exibição legível (ex: "45 min", "1h 30min", "2h").
+ */
+export function formatStopDuration(minutes: number | null | undefined): string | null {
+  if (minutes === null || minutes === undefined || minutes <= 0) {
+    return null;
+  }
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  if (hours === 0) return `${mins} min`;
+  if (mins === 0) return `${hours}h`;
+  return `${hours}h ${mins}min`;
+}

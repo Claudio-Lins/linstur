@@ -17,6 +17,7 @@ interface StopDraft {
   order: number;
   latitude: number;
   longitude: number;
+  durationMinutes: string;
   imageUrl: string;
   translations: Record<
     SupportedLocale,
@@ -45,6 +46,7 @@ export interface AdminTourItem {
     order: number;
     latitude: number;
     longitude: number;
+    durationMinutes: number | null;
     imageUrl: string | null;
     translations: unknown;
   }>;
@@ -93,6 +95,7 @@ function emptyDraft(): TourDraft {
         order: 1,
         latitude: 38.7223,
         longitude: -9.1393,
+        durationMinutes: "",
         imageUrl: "",
         translations: {
           pt: { name: "Lisboa (Partida)", shortDescription: "", details: "" },
@@ -152,6 +155,7 @@ function toDraft(tour: AdminTourItem): TourDraft {
       order: s.order,
       latitude: s.latitude,
       longitude: s.longitude,
+      durationMinutes: s.durationMinutes !== null ? String(s.durationMinutes) : "",
       imageUrl: s.imageUrl ?? "",
       translations: {
         pt: {
@@ -244,6 +248,8 @@ export function ToursManager({ initialTours }: { initialTours: AdminTourItem[] }
         order: idx + 1,
         latitude: s.latitude,
         longitude: s.longitude,
+        durationMinutes:
+          s.durationMinutes.trim() !== "" ? Number(s.durationMinutes) : null,
         imageUrl: s.imageUrl.trim() || null,
         translations: {
           pt: s.translations.pt,
@@ -611,6 +617,7 @@ export function ToursManager({ initialTours }: { initialTours: AdminTourItem[] }
                           order: editing.stops.length + 1,
                           latitude: 38.7223,
                           longitude: -9.1393,
+                          durationMinutes: "60",
                           imageUrl: "",
                           translations: {
                             pt: { name: "", shortDescription: "", details: "" },
@@ -648,7 +655,7 @@ export function ToursManager({ initialTours }: { initialTours: AdminTourItem[] }
                     </button>
                   </div>
 
-                  <div className="grid gap-2 sm:grid-cols-3">
+                  <div className="grid gap-2 sm:grid-cols-4">
                     <input
                       type="text"
                       required={activeLocale === "pt"}
@@ -692,6 +699,19 @@ export function ToursManager({ initialTours }: { initialTours: AdminTourItem[] }
                       onChange={(e) => {
                         const next = [...editing.stops];
                         next[idx] = { ...stop, longitude: Number(e.target.value) };
+                        setEditing({ ...editing, stops: next });
+                      }}
+                      className="rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-xs text-white"
+                    />
+                    <input
+                      type="number"
+                      min={0}
+                      max={1440}
+                      placeholder="Tempo (min)"
+                      value={stop.durationMinutes}
+                      onChange={(e) => {
+                        const next = [...editing.stops];
+                        next[idx] = { ...stop, durationMinutes: e.target.value };
                         setEditing({ ...editing, stops: next });
                       }}
                       className="rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-xs text-white"

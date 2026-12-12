@@ -127,13 +127,14 @@ model Tour {
 }
 
 model TourStop {
-  id           String  @id @default(cuid())
-  tourId       String
-  tour         Tour    @relation(fields: [tourId], references: [id], onDelete: Cascade)
-  order        Int
-  latitude     Float
-  longitude    Float
-  imageUrl     String?
+  id              String  @id @default(cuid())
+  tourId          String
+  tour            Tour    @relation(fields: [tourId], references: [id], onDelete: Cascade)
+  order           Int
+  latitude        Float
+  longitude       Float
+  durationMinutes Int?
+  imageUrl        String?
   // Multi-language JSONB: { pt: { name, shortDescription, details }, en: {...}, es: {...} }
   translations Json
 

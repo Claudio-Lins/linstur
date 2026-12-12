@@ -3,12 +3,14 @@
 import { useEffect, useRef } from "react";
 import "leaflet/dist/leaflet.css";
 import type * as LeafletTypes from "leaflet";
+import { formatStopDuration } from "@/lib/translations";
 
 export interface MapStopItem {
   id: string;
   order: number;
   latitude: number;
   longitude: number;
+  durationMinutes: number | null;
   imageUrl: string | null;
   name: string;
   shortDescription: string;
@@ -36,11 +38,17 @@ function buildPopupHtml(stop: MapStopItem, stopPrefix: string): string {
     ? `<img src="${escapeHtml(stop.imageUrl)}" alt="${escapeHtml(stop.name)}" style="width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:8px;" />`
     : "";
 
+  const durationText = formatStopDuration(stop.durationMinutes);
+  const durationBadge = durationText
+    ? `<span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:9999px;background:rgba(252,211,77,0.16);color:#fcd34d;font-weight:600;">⏱ ${escapeHtml(durationText)}</span>`
+    : "";
+
   return `
     <div style="min-width:210px;max-width:250px;font-family:sans-serif;">
       ${imgBlock}
-      <div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#fcd34d;margin-bottom:2px;">
-        ${escapeHtml(stopPrefix)} ${stop.order}
+      <div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#fcd34d;margin-bottom:4px;display:flex;align-items:center;flex-wrap:wrap;">
+        <span>${escapeHtml(stopPrefix)} ${stop.order}</span>
+        ${durationBadge}
       </div>
       <div style="font-size:14px;font-weight:600;color:#ffffff;margin-bottom:4px;">
         ${escapeHtml(stop.name)}

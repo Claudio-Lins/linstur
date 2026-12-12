@@ -31,6 +31,7 @@ export const tourPayloadSchema = z.object({
         order: z.coerce.number().int().min(1),
         latitude: z.coerce.number().min(-90).max(90),
         longitude: z.coerce.number().min(-180).max(180),
+        durationMinutes: z.coerce.number().int().min(0).max(1440).optional().nullable(),
         imageUrl: z.string().trim().optional().nullable(),
         translations: z.object({
           pt: stopLocaleContentSchema,
@@ -107,6 +108,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
             order: s.order,
             latitude: s.latitude,
             longitude: s.longitude,
+            durationMinutes: s.durationMinutes ?? null,
             imageUrl: s.imageUrl ?? null,
             translations: s.translations,
           })),

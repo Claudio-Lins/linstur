@@ -63,6 +63,7 @@ async function TourDetailContent({
       order: stop.order,
       latitude: stop.latitude,
       longitude: stop.longitude,
+      durationMinutes: stop.durationMinutes,
       imageUrl: stop.imageUrl,
       name: content?.name ?? `${dict.mapStopPrefix} ${stop.order}`,
       shortDescription: content?.shortDescription ?? "",

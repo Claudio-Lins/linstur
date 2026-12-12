@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Clock, MapPin, Sparkles, Star } from "lucide-react";
 import type { UiDictionary } from "@/lib/i18n/dictionary";
-import type { SupportedLocale } from "@/lib/translations";
+import { formatStopDuration, type SupportedLocale } from "@/lib/translations";
 import type { SupportedCurrency } from "@/lib/services/currency";
 import type { WeatherInfo } from "@/lib/services/weather";
 import { TourMap, type MapStopItem } from "@/components/public/TourMap";
@@ -156,8 +156,16 @@ export function TourDetailClient({
                         {stop.order}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <div className="text-sm font-medium text-white">
-                          {stop.name}
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-sm font-medium text-white">
+                            {stop.name}
+                          </span>
+                          {formatStopDuration(stop.durationMinutes) && (
+                            <span className="inline-flex items-center gap-1 rounded-full border border-amber-300/30 bg-amber-300/10 px-2 py-0.5 text-[11px] font-medium text-amber-300">
+                              <Clock className="h-3 w-3" />
+                              {formatStopDuration(stop.durationMinutes)}
+                            </span>
+                          )}
                         </div>
                         {stop.details && (
                           <p className="mt-1 text-xs leading-relaxed text-zinc-400">
