@@ -1,0 +1,254 @@
+"use client";
+
+import { useCallback, useState } from "react";
+import Link from "next/link";
+import { ArrowLeft, Clock, MapPin, Sparkles, Star } from "lucide-react";
+import type { UiDictionary } from "@/lib/i18n/dictionary";
+import type { SupportedLocale } from "@/lib/translations";
+import type { SupportedCurrency } from "@/lib/services/currency";
+import type { WeatherInfo } from "@/lib/services/weather";
+import { TourMap, type MapStopItem } from "@/components/public/TourMap";
+import { WeatherBadge } from "@/components/public/WeatherBadge";
+import { PreferenceSwitchers } from "@/components/public/PreferenceSwitchers";
+import {
+  BookingForm,
+  type PricingTierOption,
+} from "@/components/public/BookingForm";
+import { TestimonialForm } from "@/components/public/TestimonialForm";
+import type { PublicTestimonialItem } from "@/components/public/FeaturedTestimonials";
+
+interface TourDetailClientProps {
+  tourId: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  highlights: string[];
+  durationHours: number;
+  stops: MapStopItem[];
+  tiers: PricingTierOption[];
+  testimonials: PublicTestimonialItem[];
+  weather: WeatherInfo | null;
+  locale: SupportedLocale;
+  currency: SupportedCurrency;
+  dict: UiDictionary;
+}
+
+export function TourDetailClient({
+  tourId,
+  title,
+  subtitle,
+  description,
+  highlights,
+  durationHours,
+  stops,
+  tiers,
+  testimonials,
+  weather,
+  locale,
+  currency,
+  dict,
+}: TourDetailClientProps) {
+  const [selectedStopId, setSelectedStopId] = useState<string | null>(
+    stops[0]?.id ?? null,
+  );
+
+  const handleSelectStop = useCallback((stopId: string) => {
+    setSelectedStopId(stopId);
+  }, []);
+
+  return (
+    <div className="flex min-h-screen flex-col bg-zinc-950 lg:h-screen lg:flex-row lg:overflow-hidden">
+      {/* Área Principal: Mapa Interativo */}
+      <div className="relative h-[50vh] w-full shrink-0 lg:h-full lg:flex-1">
+        <TourMap
+          stops={stops}
+          stopPrefix={dict.mapStopPrefix}
+          selectedStopId={selectedStopId}
+          onSelectStop={handleSelectStop}
+        />
+
+        {/* Controles flutuantes sobre o mapa */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-center justify-between gap-3 p-4">
+          <Link
+            href="/"
+            className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/20 bg-zinc-950/75 px-3.5 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:bg-zinc-900"
+          >
+            <ArrowLeft className="h-3.5 w-3.5 text-amber-300" />
+            <span>{dict.backToHome}</span>
+          </Link>
+
+          <div className="pointer-events-auto flex flex-wrap items-center gap-2">
+            <WeatherBadge weather={weather} />
+            <PreferenceSwitchers locale={locale} currency={currency} />
+          </div>
+        </div>
+      </div>
+
+      {/* Barra Lateral Fixa (Detalhes, Itinerário, Preços, Reserva & Depoimentos) */}
+      <aside className="w-full border-t border-white/10 bg-zinc-950/95 backdrop-blur-xl lg:h-full lg:w-[460px] lg:overflow-y-auto lg:border-l lg:border-t-0 xl:w-[500px]">
+        <div className="space-y-8 p-6">
+          {/* Cabeçalho do Passeio */}
+          <div>
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-amber-300">
+              <Clock className="h-3.5 w-3.5" />
+              <span>
+                {durationHours}
+                {dict.hoursLabel}
+              </span>
+            </div>
+            <h1 className="mt-3 text-2xl font-semibold tracking-tight text-white">
+              {title}
+            </h1>
+            {subtitle && (
+              <p className="mt-1.5 text-sm text-white/75">{subtitle}</p>
+            )}
+            <p className="mt-4 text-sm leading-relaxed text-zinc-300">
+              {description}
+            </p>
+          </div>
+
+          {/* Destaques */}
+          {highlights.length > 0 && (
+            <div>
+              <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/70">
+                <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+                <span>{dict.highlightsTitle}</span>
+              </h2>
+              <ul className="space-y-2 text-sm text-zinc-300">
+                {highlights.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Itinerário sincronizado com o mapa */}
+          <div>
+            <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/70">
+              <MapPin className="h-3.5 w-3.5 text-amber-300" />
+              <span>{dict.itineraryTitle}</span>
+            </h2>
+            <div className="space-y-2.5">
+              {stops.map((stop) => {
+                const isSelected = selectedStopId === stop.id;
+                return (
+                  <button
+                    key={stop.id}
+                    type="button"
+                    onClick={() => handleSelectStop(stop.id)}
+                    className={`w-full cursor-pointer rounded-2xl border p-3.5 text-left transition ${
+                      isSelected
+                        ? "border-amber-300/60 bg-amber-300/10"
+                        : "border-white/10 bg-white/5 hover:border-white/25 hover:bg-white/10"
+                    }`}
+                  >
+                    <div className="flex items-start gap-3">
+                      <span
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                          isSelected
+                            ? "bg-amber-300 text-zinc-950"
+                            : "bg-white/15 text-white"
+                        }`}
+                      >
+                        {stop.order}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-sm font-medium text-white">
+                          {stop.name}
+                        </div>
+                        {stop.details && (
+                          <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                            {stop.details}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Valores por veículo */}
+          {tiers.length > 0 && (
+            <div>
+              <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-white/70">
+                {dict.pricingTitle}
+              </h2>
+              <div className="space-y-2">
+                {tiers.map((tier) => (
+                  <div
+                    key={tier.id}
+                    className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm"
+                  >
+                    <span className="text-zinc-200">{tier.label}</span>
+                    <span className="font-semibold text-amber-300">
+                      {tier.formattedPrice}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Formulário de Reserva */}
+          <div className="rounded-2xl border border-white/15 bg-white/5 p-5">
+            <h2 className="mb-4 text-sm font-semibold text-white">
+              {dict.bookingTitle}
+            </h2>
+            <BookingForm
+              tourId={tourId}
+              tiers={tiers}
+              locale={locale}
+              currency={currency}
+              dict={dict}
+            />
+          </div>
+
+          {/* Depoimentos do Passeio */}
+          <div className="space-y-4 border-t border-white/10 pt-6">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-white/70">
+              {dict.testimonialsTitle}
+            </h2>
+
+            {testimonials.length === 0 ? (
+              <p className="text-xs text-zinc-400">{dict.noTestimonialsYet}</p>
+            ) : (
+              <div className="space-y-3">
+                {testimonials.map((item) => (
+                  <article
+                    key={item.id}
+                    className="rounded-xl border border-white/10 bg-white/5 p-3.5"
+                  >
+                    <div className="mb-1.5 flex items-center gap-0.5">
+                      {Array.from({ length: item.rating }).map((_, idx) => (
+                        <Star
+                          key={idx}
+                          className="h-3 w-3 fill-amber-300 text-amber-300"
+                        />
+                      ))}
+                    </div>
+                    <p className="text-xs leading-relaxed text-zinc-200">
+                      &ldquo;{item.comment}&rdquo;
+                    </p>
+                    <div className="mt-2 text-[11px] text-zinc-400">
+                      <span className="font-medium text-white">
+                        {item.authorName}
+                      </span>
+                      {item.authorCity && <span> · {item.authorCity}</span>}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+
+            <TestimonialForm tourId={tourId} locale={locale} dict={dict} />
+          </div>
+        </div>
+      </aside>
+    </div>
+  );
+}

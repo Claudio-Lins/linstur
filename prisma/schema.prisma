@@ -1,0 +1,197 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==========================================
+// Better Auth Models
+// ==========================================
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  role          String    @default("admin")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+// ==========================================
+// Linstour Domain Models
+// ==========================================
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  CONFIRMED
+  ARCHIVED
+}
+
+enum TestimonialStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model HeroImage {
+  id        String   @id @default(cuid())
+  imageUrl  String
+  title     String?
+  location  String?
+  order     Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive, order])
+  @@map("hero_image")
+}
+
+model Tour {
+  id            String            @id @default(cuid())
+  slug          String            @unique
+  isActive      Boolean           @default(true)
+  order         Int               @default(0)
+  durationHours Int
+  weatherCity   String            @default("Lisbon")
+  coverImageUrl String
+  // Multi-language JSONB: { pt: { title, subtitle, description, highlights }, en: {...}, es: {...} }
+  translations  Json
+  stops         TourStop[]
+  pricingTiers  TourPricingTier[]
+  inquiries     BookingInquiry[]
+  testimonials  Testimonial[]
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@index([isActive, order])
+  @@map("tour")
+}
+
+model TourStop {
+  id           String  @id @default(cuid())
+  tourId       String
+  tour         Tour    @relation(fields: [tourId], references: [id], onDelete: Cascade)
+  order        Int
+  latitude     Float
+  longitude    Float
+  imageUrl     String?
+  // Multi-language JSONB: { pt: { name, shortDescription, details }, en: {...}, es: {...} }
+  translations Json
+
+  @@index([tourId, order])
+  @@map("tour_stop")
+}
+
+model TourPricingTier {
+  id           String           @id @default(cuid())
+  tourId       String
+  tour         Tour             @relation(fields: [tourId], references: [id], onDelete: Cascade)
+  order        Int              @default(0)
+  maxGuests    Int
+  priceEur     Decimal          @db.Decimal(10, 2)
+  // Multi-language JSONB: { pt: { label }, en: { label }, es: { label } }
+  translations Json
+  inquiries    BookingInquiry[]
+
+  @@index([tourId, order])
+  @@map("tour_pricing_tier")
+}
+
+model BookingInquiry {
+  id            String           @id @default(cuid())
+  tourId        String
+  tour          Tour             @relation(fields: [tourId], references: [id], onDelete: Restrict)
+  pricingTierId String?
+  pricingTier   TourPricingTier? @relation(fields: [pricingTierId], references: [id], onDelete: SetNull)
+  customerName  String
+  customerEmail String
+  customerPhone String
+  preferredDate DateTime
+  guestsCount   Int
+  locale        String           @default("pt")
+  currency      String           @default("EUR")
+  notes         String?
+  status        InquiryStatus    @default(NEW)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@index([status, createdAt])
+  @@map("booking_inquiry")
+}
+
+model Testimonial {
+  id         String            @id @default(cuid())
+  tourId     String?
+  tour       Tour?             @relation(fields: [tourId], references: [id], onDelete: SetNull)
+  authorName String
+  authorCity String?
+  rating     Int               @default(5)
+  comment    String
+  locale     String            @default("pt")
+  status     TestimonialStatus @default(PENDING)
+  isFeatured Boolean           @default(false)
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+
+  @@index([status, isFeatured])
+  @@index([tourId, status])
+  @@map("testimonial")
+}

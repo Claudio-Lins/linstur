@@ -1,0 +1,82 @@
+import Link from "next/link";
+import { ArrowRight, Clock } from "lucide-react";
+
+interface TourCardProps {
+  slug: string;
+  coverImageUrl: string;
+  title: string;
+  subtitle: string;
+  durationHours: number;
+  hoursLabel: string;
+  fromPriceLabel: string;
+  formattedMinPrice: string | null;
+  ctaLabel: string;
+}
+
+export function TourCard({
+  slug,
+  coverImageUrl,
+  title,
+  subtitle,
+  durationHours,
+  hoursLabel,
+  fromPriceLabel,
+  formattedMinPrice,
+  ctaLabel,
+}: TourCardProps) {
+  return (
+    <Link
+      href={`/tours/${slug}`}
+      className="group flex flex-col overflow-hidden rounded-3xl border border-white/20 bg-white/10 shadow-2xl backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-white/35 hover:bg-white/15"
+    >
+      <div className="relative h-48 w-full overflow-hidden">
+        <img
+          src={coverImageUrl}
+          alt={title}
+          className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+        <div className="absolute bottom-3 left-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">
+          <Clock className="h-3.5 w-3.5 text-amber-300" />
+          <span>
+            {durationHours}
+            {hoursLabel}
+          </span>
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col justify-between p-5">
+        <div>
+          <h2 className="text-lg font-semibold leading-snug text-white">
+            {title}
+          </h2>
+          {subtitle && (
+            <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/75">
+              {subtitle}
+            </p>
+          )}
+        </div>
+
+        <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-4">
+          <div>
+            {formattedMinPrice && (
+              <>
+                <span className="block text-[11px] uppercase tracking-wider text-white/60">
+                  {fromPriceLabel}
+                </span>
+                <span className="text-base font-semibold text-amber-300">
+                  {formattedMinPrice}
+                </span>
+              </>
+            )}
+          </div>
+
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white transition group-hover:translate-x-0.5">
+            {ctaLabel}
+            <ArrowRight className="h-3.5 w-3.5 text-amber-300" />
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
