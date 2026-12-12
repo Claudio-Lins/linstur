@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { getServerSession } from "@/lib/auth-guard";
 import { sendBookingInquiryEmails } from "@/lib/services/email";
 import {
   SUPPORTED_LOCALES,
@@ -59,13 +60,15 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       : null;
 
     const preferredDate = new Date(data.preferredDate);
+    const session = await getServerSession();
 
     const inquiry = await prisma.bookingInquiry.create({
       data: {
         tourId: tour.id,
         pricingTierId: selectedTier?.id ?? null,
+        userId: session?.user.id ?? null,
         customerName: data.customerName,
-        customerEmail: data.customerEmail,
+        customerEmail: data.customerEmail.toLowerCase(),
         customerPhone: data.customerPhone,
         preferredDate,
         guestsCount: data.guestsCount,

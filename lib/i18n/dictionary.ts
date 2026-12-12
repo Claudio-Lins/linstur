@@ -38,6 +38,16 @@ export interface UiDictionary {
   reviewSuccess: string;
   reviewError: string;
   mapStopPrefix: string;
+  continueWithGoogle: string;
+  signedInAs: string;
+  myBookings: string;
+  signOutLabel: string;
+  myBookingsTitle: string;
+  myBookingsSubtitle: string;
+  myBookingsEmpty: string;
+  myBookingsLoginPrompt: string;
+  viewTour: string;
+  statusLabels: Record<"NEW" | "CONTACTED" | "CONFIRMED" | "ARCHIVED", string>;
 }
 
 const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
@@ -79,6 +89,21 @@ const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
     reviewSuccess: "Obrigado! O seu depoimento foi enviado para moderação.",
     reviewError: "Não foi possível enviar o depoimento. Tente novamente.",
     mapStopPrefix: "Paragem",
+    continueWithGoogle: "Preencher com Google",
+    signedInAs: "Conectado como",
+    myBookings: "Minhas Reservas",
+    signOutLabel: "Sair",
+    myBookingsTitle: "Minhas Solicitações & Reservas",
+    myBookingsSubtitle: "Acompanhe o estado dos seus pedidos na Linstour.",
+    myBookingsEmpty: "Ainda não encontrámos solicitações associadas ao seu e-mail.",
+    myBookingsLoginPrompt: "Entre com a sua conta Google para visualizar as suas solicitações de passeio.",
+    viewTour: "Ver passeio",
+    statusLabels: {
+      NEW: "Recebido",
+      CONTACTED: "Em contacto",
+      CONFIRMED: "Confirmado",
+      ARCHIVED: "Arquivado",
+    },
   },
   en: {
     brandTagline: "Private Tours in Portugal",
@@ -118,6 +143,21 @@ const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
     reviewSuccess: "Thank you! Your testimonial was submitted for moderation.",
     reviewError: "Could not submit testimonial. Please try again.",
     mapStopPrefix: "Stop",
+    continueWithGoogle: "Autofill with Google",
+    signedInAs: "Signed in as",
+    myBookings: "My Bookings",
+    signOutLabel: "Sign out",
+    myBookingsTitle: "My Requests & Bookings",
+    myBookingsSubtitle: "Track the status of your Linstour tour requests.",
+    myBookingsEmpty: "No tour requests found for your email yet.",
+    myBookingsLoginPrompt: "Sign in with your Google account to view your tour requests.",
+    viewTour: "View tour",
+    statusLabels: {
+      NEW: "Received",
+      CONTACTED: "In contact",
+      CONFIRMED: "Confirmed",
+      ARCHIVED: "Archived",
+    },
   },
   es: {
     brandTagline: "Tours Privados en Portugal",
@@ -157,6 +197,21 @@ const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
     reviewSuccess: "¡Gracias! Su testimonio fue enviado para moderación.",
     reviewError: "No se pudo enviar el testimonio. Inténtelo de nuevo.",
     mapStopPrefix: "Parada",
+    continueWithGoogle: "Rellenar con Google",
+    signedInAs: "Conectado como",
+    myBookings: "Mis Reservas",
+    signOutLabel: "Salir",
+    myBookingsTitle: "Mis Solicitudes y Reservas",
+    myBookingsSubtitle: "Siga el estado de sus solicitudes en Linstour.",
+    myBookingsEmpty: "Aún no encontramos solicitudes asociadas a su correo.",
+    myBookingsLoginPrompt: "Inicie sesión con Google para ver sus solicitudes de tour.",
+    viewTour: "Ver tour",
+    statusLabels: {
+      NEW: "Recibido",
+      CONTACTED: "En contacto",
+      CONFIRMED: "Confirmado",
+      ARCHIVED: "Archivado",
+    },
   },
 };
 

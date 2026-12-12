@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { CheckCircle2, Send } from "lucide-react";
+import { signIn, useSession } from "@/lib/auth-client";
 import type { UiDictionary } from "@/lib/i18n/dictionary";
 import type { SupportedLocale } from "@/lib/translations";
 import type { SupportedCurrency } from "@/lib/services/currency";
@@ -28,6 +30,7 @@ export function BookingForm({
   currency,
   dict,
 }: BookingFormProps) {
+  const { data: session } = useSession();
   const [customerName, setCustomerName] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
@@ -40,6 +43,16 @@ export function BookingForm({
     "idle",
   );
 
+  const effectiveName = customerName || session?.user?.name || "";
+  const effectiveEmail = customerEmail || session?.user?.email || "";
+
+  async function handleGoogleAutofill(): Promise<void> {
+    await signIn.social({
+      provider: "google",
+      callbackURL: window.location.pathname,
+    });
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
     setStatus("submitting");
@@ -51,8 +64,8 @@ export function BookingForm({
         body: JSON.stringify({
           tourId,
           pricingTierId: pricingTierId || null,
-          customerName,
-          customerEmail,
+          customerName: effectiveName,
+          customerEmail: effectiveEmail,
           customerPhone,
           preferredDate,
           guestsCount,
@@ -92,6 +105,34 @@ export function BookingForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
+      {session?.user ? (
+        <div className="flex items-center justify-between rounded-xl border border-emerald-400/25 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200">
+          <span>
+            {dict.signedInAs} <strong>{session.user.name}</strong>
+          </span>
+          <Link
+            href="/minhas-reservas"
+            className="font-medium text-amber-300 underline-offset-2 hover:underline"
+          >
+            {dict.myBookings}
+          </Link>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={handleGoogleAutofill}
+          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-medium text-white/90 transition hover:bg-white/10"
+        >
+          <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="#EA4335"
+              d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.8-5.5 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.9 3.4 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"
+            />
+          </svg>
+          <span>{dict.continueWithGoogle}</span>
+        </button>
+      )}
+
       {/* Honeypot invisível */}
       <input
         type="text"
@@ -132,7 +173,7 @@ export function BookingForm({
             type="text"
             required
             minLength={2}
-            value={customerName}
+            value={effectiveName}
             onChange={(e) => setCustomerName(e.target.value)}
             className="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white outline-none focus:border-amber-300"
           />
@@ -144,7 +185,7 @@ export function BookingForm({
           <input
             type="email"
             required
-            value={customerEmail}
+            value={effectiveEmail}
             onChange={(e) => setCustomerEmail(e.target.value)}
             className="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white outline-none focus:border-amber-300"
           />

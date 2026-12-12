@@ -5,15 +5,25 @@ import type { SupportedLocale } from "@/lib/translations";
 import type { SupportedCurrency } from "@/lib/services/currency";
 import { WeatherBadge } from "@/components/public/WeatherBadge";
 import { PreferenceSwitchers } from "@/components/public/PreferenceSwitchers";
+import { GoogleUserMenu } from "@/components/public/GoogleUserMenu";
 
 interface TopBarProps {
   tagline: string;
+  myBookingsLabel: string;
+  signOutLabel: string;
   weather: WeatherInfo | null;
   locale: SupportedLocale;
   currency: SupportedCurrency;
 }
 
-export function TopBar({ tagline, weather, locale, currency }: TopBarProps) {
+export function TopBar({
+  tagline,
+  myBookingsLabel,
+  signOutLabel,
+  weather,
+  locale,
+  currency,
+}: TopBarProps) {
   return (
     <header className="relative z-20 mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-5">
       <Link href="/" className="group flex items-center gap-3">
@@ -33,6 +43,10 @@ export function TopBar({ tagline, weather, locale, currency }: TopBarProps) {
       <div className="flex flex-wrap items-center gap-3">
         <WeatherBadge weather={weather} />
         <PreferenceSwitchers locale={locale} currency={currency} />
+        <GoogleUserMenu
+          myBookingsLabel={myBookingsLabel}
+          signOutLabel={signOutLabel}
+        />
         <Link
           href="/admin"
           className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-white/70 backdrop-blur-md transition hover:border-white/30 hover:bg-white/15 hover:text-white"

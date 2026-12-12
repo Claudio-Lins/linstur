@@ -77,6 +77,8 @@ async function HomeContent() {
 
       <TopBar
         tagline={dict.brandTagline}
+        myBookingsLabel={dict.myBookings}
+        signOutLabel={dict.signOutLabel}
         weather={lisbonWeather}
         locale={locale}
         currency={currency}
