@@ -37,9 +37,53 @@ export function PreferenceSwitchers({
 
   return (
     <div
-      className={`flex items-center gap-2 transition-opacity ${isPending ? "opacity-70" : "opacity-100"}`}
+      className={`flex items-center gap-1.5 sm:gap-2 transition-opacity ${
+        isPending ? "opacity-70" : "opacity-100"
+      }`}
     >
-      <div className="flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 backdrop-blur-md">
+      {/* Mobile: seletores compactos */}
+      <div className="flex items-center gap-1.5 sm:hidden">
+        <label className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">
+          <Globe className="h-3 w-3 text-amber-300" />
+          <select
+            aria-label="Language"
+            value={locale}
+            onChange={(e) =>
+              updatePreference({ locale: e.target.value as SupportedLocale })
+            }
+            className="cursor-pointer bg-transparent text-xs font-semibold uppercase text-white outline-none"
+          >
+            {SUPPORTED_LOCALES.map((loc) => (
+              <option key={loc} value={loc} className="bg-zinc-900 text-white">
+                {loc.toUpperCase()}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">
+          <Coins className="h-3 w-3 text-amber-300" />
+          <select
+            aria-label="Currency"
+            value={currency}
+            onChange={(e) =>
+              updatePreference({
+                currency: e.target.value as SupportedCurrency,
+              })
+            }
+            className="cursor-pointer bg-transparent text-xs font-semibold uppercase text-white outline-none"
+          >
+            {SUPPORTED_CURRENCIES.map((cur) => (
+              <option key={cur} value={cur} className="bg-zinc-900 text-white">
+                {cur}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      {/* Desktop / Tablet: pílulas completas */}
+      <div className="hidden items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 backdrop-blur-md sm:flex">
         <Globe className="h-3.5 w-3.5 text-white/75" />
         {SUPPORTED_LOCALES.map((loc) => (
           <button
@@ -57,7 +101,7 @@ export function PreferenceSwitchers({
         ))}
       </div>
 
-      <div className="flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 backdrop-blur-md">
+      <div className="hidden items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 backdrop-blur-md sm:flex">
         <Coins className="h-3.5 w-3.5 text-white/75" />
         {SUPPORTED_CURRENCIES.map((cur) => (
           <button

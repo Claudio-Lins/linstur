@@ -58,8 +58,21 @@ export function TourDetailClient({
 
   return (
     <div className="flex min-h-screen flex-col bg-zinc-950 lg:h-screen lg:flex-row lg:overflow-hidden">
+      {/* Barra superior dedicada no mobile (não cobre o mapa nem o conteúdo) */}
+      <header className="flex items-center justify-between gap-2 border-b border-white/10 bg-zinc-950 px-4 py-3 lg:hidden">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-white/10"
+        >
+          <ArrowLeft className="h-3.5 w-3.5 text-amber-300" />
+          <span>{dict.backToHome}</span>
+        </Link>
+
+        <PreferenceSwitchers locale={locale} currency={currency} />
+      </header>
+
       {/* Área Principal: Mapa Interativo */}
-      <div className="relative h-[50vh] w-full shrink-0 lg:h-full lg:flex-1">
+      <div className="relative h-[44vh] w-full shrink-0 sm:h-[50vh] lg:h-full lg:flex-1">
         <TourMap
           stops={stops}
           stopPrefix={dict.mapStopPrefix}
@@ -67,8 +80,8 @@ export function TourDetailClient({
           onSelectStop={handleSelectStop}
         />
 
-        {/* Controles flutuantes sobre o mapa */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-center justify-between gap-3 p-4">
+        {/* Controles flutuantes apenas em desktop (lg+) */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 hidden items-center justify-between gap-3 p-4 lg:flex">
           <Link
             href="/"
             className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/20 bg-zinc-950/75 px-3.5 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:bg-zinc-900"
@@ -86,15 +99,20 @@ export function TourDetailClient({
 
       {/* Barra Lateral Fixa (Detalhes, Itinerário, Preços, Reserva & Depoimentos) */}
       <aside className="w-full border-t border-white/10 bg-zinc-950/95 backdrop-blur-xl lg:h-full lg:w-[460px] lg:overflow-y-auto lg:border-l lg:border-t-0 xl:w-[500px]">
-        <div className="space-y-8 p-6">
+        <div className="space-y-8 p-5 sm:p-6">
           {/* Cabeçalho do Passeio */}
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-amber-300">
-              <Clock className="h-3.5 w-3.5" />
-              <span>
-                {durationHours}
-                {dict.hoursLabel}
-              </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-amber-300">
+                <Clock className="h-3.5 w-3.5" />
+                <span>
+                  {durationHours}
+                  {dict.hoursLabel}
+                </span>
+              </div>
+              <div className="lg:hidden">
+                <WeatherBadge weather={weather} />
+              </div>
             </div>
             <h1 className="mt-3 text-2xl font-semibold tracking-tight text-white">
               {title}

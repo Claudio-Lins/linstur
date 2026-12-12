@@ -188,7 +188,7 @@ export function TourMap({
   }, [selectedStopId, stops]);
 
   return (
-    <div className="relative h-full w-full min-h-[420px] bg-zinc-900">
+    <div className="relative h-full w-full min-h-[260px] bg-zinc-900">
       <div ref={containerRef} className="absolute inset-0 z-0" />
     </div>
   );

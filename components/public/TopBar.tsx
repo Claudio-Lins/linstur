@@ -25,34 +25,45 @@ export function TopBar({
   currency,
 }: TopBarProps) {
   return (
-    <header className="relative z-20 mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-5">
-      <Link href="/" className="group flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 backdrop-blur-md transition group-hover:bg-white/20">
-          <Compass className="h-5 w-5 text-amber-300" />
-        </div>
-        <div>
-          <span className="block text-lg font-semibold tracking-tight text-white">
-            Linstour
-          </span>
-          <span className="block text-[11px] tracking-wide text-white/70">
-            {tagline}
-          </span>
-        </div>
-      </Link>
-
-      <div className="flex flex-wrap items-center gap-3">
-        <WeatherBadge weather={weather} />
-        <PreferenceSwitchers locale={locale} currency={currency} />
-        <GoogleUserMenu
-          myBookingsLabel={myBookingsLabel}
-          signOutLabel={signOutLabel}
-        />
-        <Link
-          href="/admin"
-          className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-white/70 backdrop-blur-md transition hover:border-white/30 hover:bg-white/15 hover:text-white"
-        >
-          CMS
+    <header className="relative z-20 mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-4 sm:px-6 sm:py-5 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex items-center justify-between gap-3">
+        <Link href="/" className="group flex items-center gap-2.5 sm:gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/10 backdrop-blur-md transition group-hover:bg-white/20 sm:h-10 sm:w-10">
+            <Compass className="h-4 w-4 text-amber-300 sm:h-5 sm:w-5" />
+          </div>
+          <div>
+            <span className="block text-base font-semibold tracking-tight text-white sm:text-lg">
+              Linstour
+            </span>
+            <span className="hidden text-[11px] tracking-wide text-white/70 sm:block">
+              {tagline}
+            </span>
+          </div>
         </Link>
+
+        {/* No mobile, seletores compactos ficam alinhados ao lado da marca */}
+        <div className="lg:hidden">
+          <PreferenceSwitchers locale={locale} currency={currency} />
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-start sm:gap-3">
+        <WeatherBadge weather={weather} />
+        <div className="hidden lg:block">
+          <PreferenceSwitchers locale={locale} currency={currency} />
+        </div>
+        <div className="flex items-center gap-2">
+          <GoogleUserMenu
+            myBookingsLabel={myBookingsLabel}
+            signOutLabel={signOutLabel}
+          />
+          <Link
+            href="/admin"
+            className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-white/70 backdrop-blur-md transition hover:border-white/30 hover:bg-white/15 hover:text-white"
+          >
+            CMS
+          </Link>
+        </div>
       </div>
     </header>
   );
