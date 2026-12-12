@@ -18,6 +18,9 @@ function createPrismaClient(): PrismaClient {
     new Pool({
       connectionString,
       max: 10,
+      ssl: connectionString.includes("supabase.com")
+        ? { rejectUnauthorized: false }
+        : undefined,
     });
 
   if (process.env.NODE_ENV !== "production") {
