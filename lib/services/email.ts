@@ -21,14 +21,24 @@ const CLIENT_SUBJECTS: Record<SupportedLocale, string> = {
   es: "Linstour — Hemos recibido su solicitud de tour privado",
 };
 
-function buildClientHtml(payload: BookingEmailPayload): string {
+function buildLogoHeader(siteUrl: string): string {
+  return `
+    <div style="margin-bottom: 20px;">
+      <img src="${siteUrl}/lg.png" alt="Linstour" style="max-width: 140px; height: auto; display: block; border-radius: 8px;" />
+    </div>
+  `;
+}
+
+function buildClientHtml(payload: BookingEmailPayload, siteUrl: string): string {
   const dateStr = payload.preferredDate.toLocaleDateString(
     payload.locale === "pt" ? "pt-PT" : payload.locale === "es" ? "es-ES" : "en-GB",
   );
+  const logoHtml = buildLogoHeader(siteUrl);
 
   if (payload.locale === "en") {
     return `
       <div style="font-family: sans-serif; max-width: 560px; margin: 0 auto; color: #18181b;">
+        ${logoHtml}
         <h2>Thank you, ${payload.customerName}!</h2>
         <p>We have received your request for <strong>${payload.tourTitle}</strong>.</p>
         <ul>
@@ -45,6 +55,7 @@ function buildClientHtml(payload: BookingEmailPayload): string {
   if (payload.locale === "es") {
     return `
       <div style="font-family: sans-serif; max-width: 560px; margin: 0 auto; color: #18181b;">
+        ${logoHtml}
         <h2>¡Gracias, ${payload.customerName}!</h2>
         <p>Hemos recibido su solicitud para <strong>${payload.tourTitle}</strong>.</p>
         <ul>
@@ -60,6 +71,7 @@ function buildClientHtml(payload: BookingEmailPayload): string {
 
   return `
     <div style="font-family: sans-serif; max-width: 560px; margin: 0 auto; color: #18181b;">
+      ${logoHtml}
       <h2>Obrigado, ${payload.customerName}!</h2>
       <p>Recebemos a sua solicitação para o passeio <strong>${payload.tourTitle}</strong>.</p>
       <ul>
@@ -91,10 +103,17 @@ export async function sendBookingInquiryEmails(
   const adminEmail =
     process.env.LINSTOUR_ADMIN_EMAIL ?? "linsturportugal@gmail.com";
   const dateStr = payload.preferredDate.toISOString().split("T")[0];
+  const phoneDigits = payload.customerPhone.replace(/\D/g, "");
+  const rawSiteUrl = process.env.BETTER_AUTH_URL ?? "https://www.linstur.com";
+  const siteUrl = rawSiteUrl.startsWith("https://")
+    ? rawSiteUrl
+    : "https://www.linstur.com";
+  const logoHtml = buildLogoHeader(siteUrl);
 
   const adminHtml = `
-    <div style="font-family: sans-serif; max-width: 600px; color: #18181b;">
-      <h2>Nova Solicitação de Passeio — Linstour</h2>
+    <div style="font-family: sans-serif; max-width: 600px; color: #18181b; line-height: 1.5;">
+      ${logoHtml}
+      <h2 style="margin-bottom: 12px;">Nova Solicitação de Passeio — Linstour</h2>
       <p><strong>Passeio:</strong> ${payload.tourTitle}</p>
       <p><strong>Opção:</strong> ${payload.tierLabel ?? "Não especificada"}</p>
       <p><strong>Cliente:</strong> ${payload.customerName}</p>
@@ -104,11 +123,19 @@ export async function sendBookingInquiryEmails(
       <p><strong>Passageiros:</strong> ${payload.guestsCount}</p>
       <p><strong>Idioma / Moeda:</strong> ${payload.locale.toUpperCase()} / ${payload.currency}</p>
       ${payload.notes ? `<p><strong>Observações:</strong> ${payload.notes}</p>` : ""}
+      <div style="margin: 20px 0;">
+        ${
+          phoneDigits
+            ? `<a href="https://wa.me/${phoneDigits}" style="display:inline-block;margin-right:10px;padding:10px 16px;background:#16a34a;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;font-size:13px;">Responder no WhatsApp</a>`
+            : ""
+        }
+        <a href="${siteUrl}/admin/inquiries" style="display:inline-block;padding:10px 16px;background:#18181b;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;font-size:13px;">Abrir no CMS</a>
+      </div>
       <p style="color:#71717a;font-size:12px;">ID: ${payload.inquiryId}</p>
     </div>
   `;
 
-  await Promise.allSettled([
+  const results = await Promise.allSettled([
     resend.emails.send({
       from,
       to: adminEmail,
@@ -120,7 +147,16 @@ export async function sendBookingInquiryEmails(
       from,
       to: payload.customerEmail,
       subject: CLIENT_SUBJECTS[payload.locale],
-      html: buildClientHtml(payload),
+      html: buildClientHtml(payload, siteUrl),
     }),
   ]);
+
+  for (const [idx, result] of results.entries()) {
+    const target = idx === 0 ? "admin" : "client";
+    if (result.status === "rejected") {
+      console.error(`[EmailService] ${target} send rejected:`, result.reason);
+    } else if (result.value.error) {
+      console.error(`[EmailService] ${target} Resend error:`, result.value.error);
+    }
+  }
 }
