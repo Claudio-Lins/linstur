@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Trash2, Edit3, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Edit3, Plus, Trash2, X } from "lucide-react";
 import { MediaUploadField } from "@/components/admin/MediaUploadField";
 import { SUPPORTED_LOCALES, type SupportedLocale } from "@/lib/translations";
 
@@ -307,6 +307,45 @@ export function ToursManager({ initialTours }: { initialTours: AdminTourItem[] }
     if (!window.confirm("Tem certeza que deseja excluir este passeio?")) return;
     await fetch(`/api/admin/tours/${id}`, { method: "DELETE" });
     router.refresh();
+  }
+
+  function createEmptyStop(order: number): StopDraft {
+    return {
+      order,
+      latitude: 38.7223,
+      longitude: -9.1393,
+      durationMinutes: "60",
+      entryFeeEur: "",
+      imageUrl: "",
+      translations: {
+        pt: { name: "", shortDescription: "", details: "" },
+        en: { name: "", shortDescription: "", details: "" },
+        es: { name: "", shortDescription: "", details: "" },
+      },
+    };
+  }
+
+  function moveStop(index: number, direction: -1 | 1): void {
+    if (!editing) return;
+    const target = index + direction;
+    if (target < 0 || target >= editing.stops.length) return;
+    const next = [...editing.stops];
+    const [moved] = next.splice(index, 1);
+    next.splice(target, 0, moved);
+    setEditing({ ...editing, stops: next });
+  }
+
+  function insertStopAfter(index: number): void {
+    if (!editing) return;
+    const prevStop = editing.stops[index];
+    const newStop = createEmptyStop(index + 2);
+    if (prevStop) {
+      newStop.latitude = prevStop.latitude;
+      newStop.longitude = prevStop.longitude;
+    }
+    const next = [...editing.stops];
+    next.splice(index + 1, 0, newStop);
+    setEditing({ ...editing, stops: next });
   }
 
   return (
@@ -619,19 +658,7 @@ export function ToursManager({ initialTours }: { initialTours: AdminTourItem[] }
                       ...editing,
                       stops: [
                         ...editing.stops,
-                        {
-                          order: editing.stops.length + 1,
-                          latitude: 38.7223,
-                          longitude: -9.1393,
-                          durationMinutes: "60",
-                          entryFeeEur: "",
-                          imageUrl: "",
-                          translations: {
-                            pt: { name: "", shortDescription: "", details: "" },
-                            en: { name: "", shortDescription: "", details: "" },
-                            es: { name: "", shortDescription: "", details: "" },
-                          },
-                        },
+                        createEmptyStop(editing.stops.length + 1),
                       ],
                     })
                   }
@@ -646,20 +673,47 @@ export function ToursManager({ initialTours }: { initialTours: AdminTourItem[] }
                   key={idx}
                   className="space-y-2 rounded-xl border border-white/10 bg-zinc-900/70 p-3"
                 >
-                  <div className="flex items-center justify-between text-xs text-amber-300">
-                    <span>Paragem #{idx + 1}</span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setEditing({
-                          ...editing,
-                          stops: editing.stops.filter((_, i) => i !== idx),
-                        })
-                      }
-                      className="cursor-pointer text-rose-400 hover:underline"
-                    >
-                      Remover
-                    </button>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-amber-300">
+                    <span className="font-semibold">Paragem #{idx + 1}</span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={idx === 0}
+                        onClick={() => moveStop(idx, -1)}
+                        title="Mover para cima"
+                        className="cursor-pointer rounded border border-white/15 bg-white/5 p-1 text-zinc-200 hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30"
+                      >
+                        <ArrowUp className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={idx === editing.stops.length - 1}
+                        onClick={() => moveStop(idx, 1)}
+                        title="Mover para baixo"
+                        className="cursor-pointer rounded border border-white/15 bg-white/5 p-1 text-zinc-200 hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30"
+                      >
+                        <ArrowDown className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => insertStopAfter(idx)}
+                        className="cursor-pointer rounded border border-amber-300/30 bg-amber-300/10 px-2 py-0.5 text-[11px] text-amber-300 hover:bg-amber-300/20"
+                      >
+                        + Inserir após
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setEditing({
+                            ...editing,
+                            stops: editing.stops.filter((_, i) => i !== idx),
+                          })
+                        }
+                        className="ml-1 cursor-pointer text-rose-400 hover:underline"
+                      >
+                        Remover
+                      </button>
+                    </div>
                   </div>
 
                   <div className="grid gap-2 sm:grid-cols-4">
