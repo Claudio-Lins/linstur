@@ -110,7 +110,7 @@ export function BookingClientEmail({
         <Container style={containerStyle}>
           <Section style={headerStyle}>
             <Img
-              src={`${siteUrl}/logos/linstur_lg_06.png`}
+              src={`${siteUrl}/logos/linstur_lg_07.png`}
               alt="LinsTur Portugal"
               width={150}
               style={logoStyle}

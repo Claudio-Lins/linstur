@@ -36,7 +36,7 @@ export function AdminNav({ userEmail }: { userEmail: string }) {
       <div>
         <div className="mb-6 flex items-center gap-2.5">
           <img
-            src="/logos/linstur_lg_06.png"
+            src="/logos/linstur_lg_07.png"
             alt="LinsTur"
             className="h-9 w-auto rounded-lg bg-white p-0.5"
           />

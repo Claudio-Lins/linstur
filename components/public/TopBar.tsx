@@ -28,7 +28,7 @@ export function TopBar({
       <div className="flex items-center justify-between gap-3">
         <Link href="/" className="group flex items-center gap-2.5 sm:gap-3">
           <img
-            src="/logos/linstur_lg_06.png"
+            src="/logos/linstur_lg_07.png"
             alt="LinsTur Portugal"
             className="h-10 w-auto rounded-lg bg-white/95 p-0.5 shadow-md transition group-hover:scale-105 sm:h-11"
           />

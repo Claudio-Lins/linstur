@@ -52,7 +52,7 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-md rounded-3xl border border-white/15 bg-white/5 p-8 shadow-2xl backdrop-blur-xl">
         <div className="mb-6 flex items-center gap-3">
           <img
-            src="/logos/linstur_lg_06.png"
+            src="/logos/linstur_lg_07.png"
             alt="LinsTur"
             className="h-11 w-auto rounded-xl bg-white p-0.5"
           />
