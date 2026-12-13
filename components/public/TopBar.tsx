@@ -30,7 +30,7 @@ export function TopBar({
           <img
             src="/logos/linstur_lg_07.png"
             alt="LinsTur Portugal"
-            className="h-10 w-auto rounded-lg bg-white/95 p-0.5 shadow-md transition group-hover:scale-105 sm:h-11"
+            className="h-11 w-auto transition group-hover:scale-105 sm:h-12"
           />
           <div>
             <span className="hidden text-[11px] font-medium tracking-wide text-white/80 sm:block">

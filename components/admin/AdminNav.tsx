@@ -38,7 +38,7 @@ export function AdminNav({ userEmail }: { userEmail: string }) {
           <img
             src="/logos/linstur_lg_07.png"
             alt="LinsTur"
-            className="h-9 w-auto rounded-lg bg-white p-0.5"
+            className="h-10 w-auto"
           />
           <span className="text-sm font-semibold text-white">CMS</span>
         </div>

@@ -54,7 +54,7 @@ export default function AdminLoginPage() {
           <img
             src="/logos/linstur_lg_07.png"
             alt="LinsTur"
-            className="h-11 w-auto rounded-xl bg-white p-0.5"
+            className="h-12 w-auto"
           />
           <div>
             <h1 className="text-lg font-semibold text-white">LinsTur CMS</h1>
