@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Compass, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import { signIn } from "@/lib/auth-client";
 
 export default function AdminLoginPage() {
@@ -51,11 +51,13 @@ export default function AdminLoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-zinc-950 px-4">
       <div className="w-full max-w-md rounded-3xl border border-white/15 bg-white/5 p-8 shadow-2xl backdrop-blur-xl">
         <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10">
-            <Compass className="h-5 w-5 text-amber-300" />
-          </div>
+          <img
+            src="/logos/linstur_lg_06.png"
+            alt="LinsTur"
+            className="h-11 w-auto rounded-xl bg-white p-0.5"
+          />
           <div>
-            <h1 className="text-lg font-semibold text-white">Linstour CMS</h1>
+            <h1 className="text-lg font-semibold text-white">LinsTur CMS</h1>
             <p className="text-xs text-zinc-400">Acesso restrito à equipa</p>
           </div>
         </div>

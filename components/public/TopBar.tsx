@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Compass } from "lucide-react";
 import type { WeatherInfo } from "@/lib/services/weather";
 import type { SupportedLocale } from "@/lib/translations";
 import type { SupportedCurrency } from "@/lib/services/currency";
@@ -28,14 +27,13 @@ export function TopBar({
     <header className="relative z-20 mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-4 sm:px-6 sm:py-5 lg:flex-row lg:items-center lg:justify-between">
       <div className="flex items-center justify-between gap-3">
         <Link href="/" className="group flex items-center gap-2.5 sm:gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/10 backdrop-blur-md transition group-hover:bg-white/20 sm:h-10 sm:w-10">
-            <Compass className="h-4 w-4 text-amber-300 sm:h-5 sm:w-5" />
-          </div>
+          <img
+            src="/logos/linstur_lg_06.png"
+            alt="LinsTur Portugal"
+            className="h-10 w-auto rounded-lg bg-white/95 p-0.5 shadow-md transition group-hover:scale-105 sm:h-11"
+          />
           <div>
-            <span className="block text-base font-semibold tracking-tight text-white sm:text-lg">
-              Linstour
-            </span>
-            <span className="hidden text-[11px] tracking-wide text-white/70 sm:block">
+            <span className="hidden text-[11px] font-medium tracking-wide text-white/80 sm:block">
               {tagline}
             </span>
           </div>
