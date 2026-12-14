@@ -71,8 +71,26 @@ async function HomeContent() {
         }))
       : FALLBACK_SLIDES;
 
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    name: "LinsTur Portugal",
+    url: "https://www.linstur.com",
+    logo: "https://www.linstur.com/logos/linstur_lg_07.png",
+    description: dict.heroSubtitle,
+    areaServed: {
+      "@type": "Country",
+      name: "Portugal",
+    },
+    availableLanguage: ["Portuguese", "English", "Spanish"],
+  };
+
   return (
     <div className="relative min-h-screen flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+      />
       <HeroBackground slides={slides} />
 
       <TopBar

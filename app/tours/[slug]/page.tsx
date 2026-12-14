@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -13,6 +14,70 @@ import {
   tierLocaleContentSchema,
 } from "@/lib/translations";
 import { TourDetailClient } from "@/components/public/TourDetailClient";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const { locale } = await getUserPreferences();
+
+  const tour = await prisma.tour.findFirst({
+    where: { slug, isActive: true },
+    select: {
+      slug: true,
+      coverImageUrl: true,
+      translations: true,
+    },
+  });
+
+  if (!tour) {
+    return {
+      title: "Passeio não encontrado",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const content = getLocalizedField(
+    tour.translations,
+    locale,
+    tourLocaleContentSchema,
+  );
+  const title = content?.title ?? tour.slug;
+  const description =
+    content?.subtitle ||
+    content?.description?.slice(0, 155) ||
+    "Passeio privativo em Portugal com a LinsTur.";
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `/tours/${tour.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      title: `${title} | LinsTur Portugal`,
+      description,
+      url: `https://www.linstur.com/tours/${tour.slug}`,
+      images: [
+        {
+          url: tour.coverImageUrl,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | LinsTur Portugal`,
+      description,
+      images: [tour.coverImageUrl],
+    },
+  };
+}
 
 async function TourDetailContent({
   params,
@@ -105,22 +170,83 @@ async function TourDetailContent({
     };
   });
 
+  const minPriceEur =
+    tour.pricingTiers.length > 0
+      ? Math.min(...tour.pricingTiers.map((t) => Number(t.priceEur)))
+      : null;
+
+  const avgRating =
+    tour.testimonials.length > 0
+      ? Number(
+          (
+            tour.testimonials.reduce((acc, item) => acc + item.rating, 0) /
+            tour.testimonials.length
+          ).toFixed(1),
+        )
+      : null;
+
+  const tourJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: tourContent?.title ?? tour.slug,
+    description: tourContent?.description ?? tourContent?.subtitle ?? "",
+    image: tour.coverImageUrl.startsWith("http")
+      ? tour.coverImageUrl
+      : `https://www.linstur.com${tour.coverImageUrl}`,
+    provider: {
+      "@type": "TravelAgency",
+      name: "LinsTur Portugal",
+      url: "https://www.linstur.com",
+    },
+    itinerary: stops.map((s) => ({
+      "@type": "TouristAttraction",
+      name: s.name,
+      description: s.shortDescription || s.details,
+    })),
+    ...(minPriceEur !== null
+      ? {
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "EUR",
+            price: minPriceEur,
+            availability: "https://schema.org/InStock",
+            url: `https://www.linstur.com/tours/${tour.slug}`,
+          },
+        }
+      : {}),
+    ...(avgRating !== null
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: avgRating,
+            reviewCount: tour.testimonials.length,
+          },
+        }
+      : {}),
+  };
+
   return (
-    <TourDetailClient
-      tourId={tour.id}
-      title={tourContent?.title ?? tour.slug}
-      subtitle={tourContent?.subtitle ?? ""}
-      description={tourContent?.description ?? ""}
-      highlights={tourContent?.highlights ?? []}
-      durationHours={tour.durationHours}
-      stops={stops}
-      tiers={tiers}
-      testimonials={tour.testimonials}
-      weather={weather}
-      locale={locale}
-      currency={currency}
-      dict={dict}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(tourJsonLd) }}
+      />
+      <TourDetailClient
+        tourId={tour.id}
+        title={tourContent?.title ?? tour.slug}
+        subtitle={tourContent?.subtitle ?? ""}
+        description={tourContent?.description ?? ""}
+        highlights={tourContent?.highlights ?? []}
+        durationHours={tour.durationHours}
+        stops={stops}
+        tiers={tiers}
+        testimonials={tour.testimonials}
+        weather={weather}
+        locale={locale}
+        currency={currency}
+        dict={dict}
+      />
+    </>
   );
 }
 
