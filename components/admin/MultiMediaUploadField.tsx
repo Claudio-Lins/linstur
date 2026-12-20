@@ -2,7 +2,7 @@
 
 import { useState, type ChangeEvent } from "react";
 import { Plus, Upload, X } from "lucide-react";
-import type { MediaFolder } from "@/lib/supabase";
+import type { MediaFolder } from "@/lib/storage";
 import { compressImageForUpload } from "@/lib/client-image";
 
 interface MultiMediaUploadFieldProps {

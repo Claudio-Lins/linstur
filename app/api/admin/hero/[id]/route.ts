@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { handleAdminApiError, requireAdminSession } from "@/lib/auth-guard";
-import { deleteMediaByUrl } from "@/lib/supabase";
+import { deleteMediaByUrl } from "@/lib/storage";
 
 const updateHeroSchema = z.object({
   title: z.string().trim().max(120).optional().nullable(),

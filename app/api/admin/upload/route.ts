@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminSession } from "@/lib/auth-guard";
-import { uploadMediaFile, type MediaFolder } from "@/lib/supabase";
+import { uploadMediaFile, type MediaFolder } from "@/lib/storage";
 
 const ALLOWED_FOLDERS = new Set<MediaFolder>(["hero", "tours", "stops"]);
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
