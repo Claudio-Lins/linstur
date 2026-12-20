@@ -136,6 +136,7 @@ model TourStop {
   durationMinutes Int?
   entryFeeEur     Decimal? @db.Decimal(10, 2)
   imageUrl        String?
+  imageUrls       String[] @default([])
   // Multi-language JSONB: { pt: { name, shortDescription, details }, en: {...}, es: {...} }
   translations Json
 

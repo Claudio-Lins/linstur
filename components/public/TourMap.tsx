@@ -13,6 +13,7 @@ export interface MapStopItem {
   durationMinutes: number | null;
   formattedEntryFee: string | null;
   imageUrl: string | null;
+  imageUrls: string[];
   name: string;
   shortDescription: string;
   details: string;
@@ -25,47 +26,139 @@ interface TourMapProps {
   onSelectStop: (stopId: string) => void;
 }
 
-function escapeHtml(text: string): string {
-  return text
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
+function createCarouselElement(images: string[], altText: string): HTMLElement {
+  const wrapper = document.createElement("div");
+  wrapper.style.cssText =
+    "position:relative;width:100%;height:120px;border-radius:8px;overflow:hidden;margin-bottom:8px;background:#18181b;";
+
+  const img = document.createElement("img");
+  img.src = images[0];
+  img.alt = altText;
+  img.style.cssText =
+    "width:100%;height:100%;object-fit:cover;display:block;transition:opacity 0.2s;";
+  wrapper.appendChild(img);
+
+  if (images.length <= 1) {
+    return wrapper;
+  }
+
+  let currentIndex = 0;
+
+  const counter = document.createElement("span");
+  counter.textContent = `1 / ${images.length}`;
+  counter.style.cssText =
+    "position:absolute;top:6px;left:6px;padding:2px 6px;border-radius:9999px;background:rgba(0,0,0,0.65);color:#fff;font-size:10px;font-weight:600;";
+  wrapper.appendChild(counter);
+
+  const dotsContainer = document.createElement("div");
+  dotsContainer.style.cssText =
+    "position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:3px 6px;border-radius:9999px;background:rgba(0,0,0,0.55);";
+
+  const dots: HTMLSpanElement[] = images.map((_, idx) => {
+    const dot = document.createElement("span");
+    dot.style.cssText = `width:5px;height:5px;border-radius:9999px;background:${
+      idx === 0 ? "#fcd34d" : "rgba(255,255,255,0.45)"
+    };`;
+    dotsContainer.appendChild(dot);
+    return dot;
+  });
+  wrapper.appendChild(dotsContainer);
+
+  function updateSlide(nextIdx: number): void {
+    currentIndex = (nextIdx + images.length) % images.length;
+    img.src = images[currentIndex];
+    counter.textContent = `${currentIndex + 1} / ${images.length}`;
+    dots.forEach((dot, idx) => {
+      dot.style.background =
+        idx === currentIndex ? "#fcd34d" : "rgba(255,255,255,0.45)";
+    });
+  }
+
+  const btnBaseStyle =
+    "position:absolute;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:9999px;border:1px solid rgba(255,255,255,0.25);background:rgba(9,9,11,0.72);color:#fff;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;";
+
+  const prevBtn = document.createElement("button");
+  prevBtn.type = "button";
+  prevBtn.textContent = "‹";
+  prevBtn.setAttribute("aria-label", "Previous photo");
+  prevBtn.style.cssText = `${btnBaseStyle}left:6px;`;
+  prevBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    updateSlide(currentIndex - 1);
+  });
+
+  const nextBtn = document.createElement("button");
+  nextBtn.type = "button";
+  nextBtn.textContent = "›";
+  nextBtn.setAttribute("aria-label", "Next photo");
+  nextBtn.style.cssText = `${btnBaseStyle}right:6px;`;
+  nextBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    updateSlide(currentIndex + 1);
+  });
+
+  wrapper.appendChild(prevBtn);
+  wrapper.appendChild(nextBtn);
+
+  return wrapper;
 }
 
-function buildPopupHtml(stop: MapStopItem, stopPrefix: string): string {
-  const imgBlock = stop.imageUrl
-    ? `<img src="${escapeHtml(stop.imageUrl)}" alt="${escapeHtml(stop.name)}" style="width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:8px;" />`
-    : "";
+function buildPopupElement(stop: MapStopItem, stopPrefix: string): HTMLElement {
+  const root = document.createElement("div");
+  root.style.cssText = "min-width:215px;max-width:255px;font-family:sans-serif;";
+
+  const images =
+    stop.imageUrls.length > 0
+      ? stop.imageUrls
+      : stop.imageUrl
+        ? [stop.imageUrl]
+        : [];
+
+  if (images.length > 0) {
+    root.appendChild(createCarouselElement(images, stop.name));
+  }
+
+  const metaRow = document.createElement("div");
+  metaRow.style.cssText =
+    "font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#fcd34d;margin-bottom:4px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;";
+
+  const orderSpan = document.createElement("span");
+  orderSpan.textContent = `${stopPrefix} ${stop.order}`;
+  metaRow.appendChild(orderSpan);
 
   const durationText = formatStopDuration(stop.durationMinutes);
-  const durationBadge = durationText
-    ? `<span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:9999px;background:rgba(252,211,77,0.16);color:#fcd34d;font-weight:600;">⏱ ${escapeHtml(durationText)}</span>`
-    : "";
+  if (durationText) {
+    const durBadge = document.createElement("span");
+    durBadge.textContent = `⏱ ${durationText}`;
+    durBadge.style.cssText =
+      "display:inline-block;padding:1px 6px;border-radius:9999px;background:rgba(252,211,77,0.16);color:#fcd34d;font-weight:600;";
+    metaRow.appendChild(durBadge);
+  }
+  root.appendChild(metaRow);
 
-  const entryFeeBadge = stop.formattedEntryFee
-    ? `<div style="margin-top:6px;display:inline-block;padding:2px 8px;border-radius:9999px;background:rgba(16,185,129,0.16);color:#6ee7b7;font-size:11px;font-weight:600;">🎟 ${escapeHtml(stop.formattedEntryFee)}</div>`
-    : "";
+  const titleEl = document.createElement("div");
+  titleEl.textContent = stop.name;
+  titleEl.style.cssText =
+    "font-size:14px;font-weight:600;color:#ffffff;margin-bottom:4px;";
+  root.appendChild(titleEl);
 
-  return `
-    <div style="min-width:210px;max-width:250px;font-family:sans-serif;">
-      ${imgBlock}
-      <div style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#fcd34d;margin-bottom:4px;display:flex;align-items:center;flex-wrap:wrap;">
-        <span>${escapeHtml(stopPrefix)} ${stop.order}</span>
-        ${durationBadge}
-      </div>
-      <div style="font-size:14px;font-weight:600;color:#ffffff;margin-bottom:4px;">
-        ${escapeHtml(stop.name)}
-      </div>
-      ${
-        stop.shortDescription
-          ? `<div style="font-size:12px;line-height:1.4;color:#d4d4d8;">${escapeHtml(stop.shortDescription)}</div>`
-          : ""
-      }
-      ${entryFeeBadge}
-    </div>
-  `;
+  if (stop.shortDescription) {
+    const descEl = document.createElement("div");
+    descEl.textContent = stop.shortDescription;
+    descEl.style.cssText =
+      "font-size:12px;line-height:1.4;color:#d4d4d8;";
+    root.appendChild(descEl);
+  }
+
+  if (stop.formattedEntryFee) {
+    const feeEl = document.createElement("div");
+    feeEl.textContent = `🎟 ${stop.formattedEntryFee}`;
+    feeEl.style.cssText =
+      "margin-top:6px;display:inline-block;padding:2px 8px;border-radius:9999px;background:rgba(16,185,129,0.16);color:#6ee7b7;font-size:11px;font-weight:600;";
+    root.appendChild(feeEl);
+  }
+
+  return root;
 }
 
 export function TourMap({
@@ -135,9 +228,9 @@ export function TourMap({
 
         const marker = L.marker([stop.latitude, stop.longitude], { icon })
           .addTo(map)
-          .bindPopup(buildPopupHtml(stop, stopPrefix), {
+          .bindPopup(buildPopupElement(stop, stopPrefix), {
             className: "linstour-popup",
-            maxWidth: 270,
+            maxWidth: 275,
           });
 
         marker.on("click", () => {
@@ -161,7 +254,6 @@ export function TourMap({
       });
       resizeObserver.observe(containerRef.current);
 
-      // Abre o tooltip da primeira paragem ao inicializar o mapa
       const initialMarker = currentMarkers.get(stops[0].id);
       if (initialMarker) {
         initialMarker.openPopup();

@@ -145,6 +145,12 @@ async function TourDetailContent({
       durationMinutes: stop.durationMinutes,
       formattedEntryFee,
       imageUrl: stop.imageUrl,
+      imageUrls:
+        stop.imageUrls.length > 0
+          ? stop.imageUrls
+          : stop.imageUrl
+            ? [stop.imageUrl]
+            : [],
       name: content?.name ?? `${dict.mapStopPrefix} ${stop.order}`,
       shortDescription: content?.shortDescription ?? "",
       details: content?.details ?? "",

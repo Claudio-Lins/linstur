@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowUp, Edit3, Plus, Trash2, X } from "lucide-react";
 import { MediaUploadField } from "@/components/admin/MediaUploadField";
+import { MultiMediaUploadField } from "@/components/admin/MultiMediaUploadField";
 import { SUPPORTED_LOCALES, type SupportedLocale } from "@/lib/translations";
 
 interface LocaleTourFields {
@@ -19,7 +20,7 @@ interface StopDraft {
   longitude: number;
   durationMinutes: string;
   entryFeeEur: string;
-  imageUrl: string;
+  imageUrls: string[];
   translations: Record<
     SupportedLocale,
     { name: string; shortDescription: string; details: string }
@@ -50,6 +51,7 @@ export interface AdminTourItem {
     durationMinutes: number | null;
     entryFeeEur: string | null;
     imageUrl: string | null;
+    imageUrls: string[];
     translations: unknown;
   }>;
   pricingTiers: Array<{
@@ -99,7 +101,7 @@ function emptyDraft(): TourDraft {
         longitude: -9.1393,
         durationMinutes: "",
         entryFeeEur: "",
-        imageUrl: "",
+        imageUrls: [],
         translations: {
           pt: { name: "Lisboa (Partida)", shortDescription: "", details: "" },
           en: { name: "Lisbon (Departure)", shortDescription: "", details: "" },
@@ -160,7 +162,7 @@ function toDraft(tour: AdminTourItem): TourDraft {
       longitude: s.longitude,
       durationMinutes: s.durationMinutes !== null ? String(s.durationMinutes) : "",
       entryFeeEur: s.entryFeeEur !== null ? String(s.entryFeeEur) : "",
-      imageUrl: s.imageUrl ?? "",
+      imageUrls: s.imageUrls.length > 0 ? s.imageUrls : s.imageUrl ? [s.imageUrl] : [],
       translations: {
         pt: {
           name: st.pt?.name ?? "",
@@ -256,7 +258,8 @@ export function ToursManager({ initialTours }: { initialTours: AdminTourItem[] }
           s.durationMinutes.trim() !== "" ? Number(s.durationMinutes) : null,
         entryFeeEur:
           s.entryFeeEur.trim() !== "" ? Number(s.entryFeeEur) : null,
-        imageUrl: s.imageUrl.trim() || null,
+        imageUrl: s.imageUrls[0] ?? null,
+        imageUrls: s.imageUrls,
         translations: {
           pt: s.translations.pt,
           en: s.translations.en.name ? s.translations.en : undefined,
@@ -316,7 +319,7 @@ export function ToursManager({ initialTours }: { initialTours: AdminTourItem[] }
       longitude: -9.1393,
       durationMinutes: "60",
       entryFeeEur: "",
-      imageUrl: "",
+      imageUrls: [],
       translations: {
         pt: { name: "", shortDescription: "", details: "" },
         en: { name: "", shortDescription: "", details: "" },
@@ -835,16 +838,15 @@ export function ToursManager({ initialTours }: { initialTours: AdminTourItem[] }
                     />
                   </div>
 
-                  <MediaUploadField
-                    label="Foto do ponto (opcional, exibida no tooltip)"
+                  <MultiMediaUploadField
+                    label="Fotos do ponto (opcional — exibe carrossel no tooltip do mapa)"
                     folder="stops"
-                    value={stop.imageUrl}
-                    onChange={(url) => {
+                    values={stop.imageUrls}
+                    onChange={(urls) => {
                       const next = [...editing.stops];
-                      next[idx] = { ...stop, imageUrl: url };
+                      next[idx] = { ...stop, imageUrls: urls };
                       setEditing({ ...editing, stops: next });
                     }}
-                    placeholder="https://..."
                   />
                 </div>
               ))}

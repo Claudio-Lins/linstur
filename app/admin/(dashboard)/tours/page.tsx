@@ -27,6 +27,7 @@ export default async function AdminToursPage() {
       durationMinutes: s.durationMinutes,
       entryFeeEur: s.entryFeeEur !== null ? s.entryFeeEur.toString() : null,
       imageUrl: s.imageUrl,
+      imageUrls: s.imageUrls,
       translations: s.translations,
     })),
     pricingTiers: t.pricingTiers.map((tier) => ({
