@@ -29,7 +29,7 @@ interface TourMapProps {
 function createCarouselElement(images: string[], altText: string): HTMLElement {
   const wrapper = document.createElement("div");
   wrapper.style.cssText =
-    "position:relative;width:100%;height:120px;border-radius:8px;overflow:hidden;margin-bottom:8px;background:#18181b;";
+    "position:relative;width:100%;height:190px;border-radius:10px;overflow:hidden;margin-bottom:10px;background:#18181b;";
 
   const img = document.createElement("img");
   img.src = images[0];
@@ -75,7 +75,7 @@ function createCarouselElement(images: string[], altText: string): HTMLElement {
   }
 
   const btnBaseStyle =
-    "position:absolute;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:9999px;border:1px solid rgba(255,255,255,0.25);background:rgba(9,9,11,0.72);color:#fff;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;";
+    "position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:9999px;border:1px solid rgba(255,255,255,0.28);background:rgba(9,9,11,0.75);color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;";
 
   const prevBtn = document.createElement("button");
   prevBtn.type = "button";
@@ -105,7 +105,8 @@ function createCarouselElement(images: string[], altText: string): HTMLElement {
 
 function buildPopupElement(stop: MapStopItem, stopPrefix: string): HTMLElement {
   const root = document.createElement("div");
-  root.style.cssText = "min-width:215px;max-width:255px;font-family:sans-serif;";
+  root.style.cssText =
+    "width:min(340px, 74vw);font-family:sans-serif;";
 
   const images =
     stop.imageUrls.length > 0
@@ -139,14 +140,14 @@ function buildPopupElement(stop: MapStopItem, stopPrefix: string): HTMLElement {
   const titleEl = document.createElement("div");
   titleEl.textContent = stop.name;
   titleEl.style.cssText =
-    "font-size:14px;font-weight:600;color:#ffffff;margin-bottom:4px;";
+    "font-size:16px;font-weight:600;color:#ffffff;margin-bottom:5px;line-height:1.3;";
   root.appendChild(titleEl);
 
   if (stop.shortDescription) {
     const descEl = document.createElement("div");
     descEl.textContent = stop.shortDescription;
     descEl.style.cssText =
-      "font-size:12px;line-height:1.4;color:#d4d4d8;";
+      "font-size:13px;line-height:1.45;color:#d4d4d8;";
     root.appendChild(descEl);
   }
 
@@ -154,7 +155,7 @@ function buildPopupElement(stop: MapStopItem, stopPrefix: string): HTMLElement {
     const feeEl = document.createElement("div");
     feeEl.textContent = `🎟 ${stop.formattedEntryFee}`;
     feeEl.style.cssText =
-      "margin-top:6px;display:inline-block;padding:2px 8px;border-radius:9999px;background:rgba(16,185,129,0.16);color:#6ee7b7;font-size:11px;font-weight:600;";
+      "margin-top:8px;display:inline-block;padding:3px 10px;border-radius:9999px;background:rgba(16,185,129,0.16);color:#6ee7b7;font-size:12px;font-weight:600;";
     root.appendChild(feeEl);
   }
 
@@ -230,7 +231,9 @@ export function TourMap({
           .addTo(map)
           .bindPopup(buildPopupElement(stop, stopPrefix), {
             className: "linstour-popup",
-            maxWidth: 275,
+            maxWidth: 380,
+            minWidth: 260,
+            autoPanPadding: [30, 30],
           });
 
         marker.on("click", () => {
