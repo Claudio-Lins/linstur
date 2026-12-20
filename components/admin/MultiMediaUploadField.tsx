@@ -3,6 +3,7 @@
 import { useState, type ChangeEvent } from "react";
 import { Plus, Upload, X } from "lucide-react";
 import type { MediaFolder } from "@/lib/supabase";
+import { compressImageForUpload } from "@/lib/client-image";
 
 interface MultiMediaUploadFieldProps {
   label: string;
@@ -32,7 +33,8 @@ export function MultiMediaUploadField({
     const uploaded: string[] = [];
 
     try {
-      for (const file of Array.from(files)) {
+      for (const rawFile of Array.from(files)) {
+        const file = await compressImageForUpload(rawFile);
         const formData = new FormData();
         formData.append("file", file);
         formData.append("folder", folder);
@@ -42,13 +44,19 @@ export function MultiMediaUploadField({
           body: formData,
         });
 
-        const data = (await response.json()) as {
-          publicUrl?: string;
-          error?: string;
-        };
+        const rawText = await response.text();
+        let data: { publicUrl?: string; error?: string } = {};
+        try {
+          data = JSON.parse(rawText) as { publicUrl?: string; error?: string };
+        } catch {
+          // Resposta não-JSON (ex: HTTP 413 Payload Too Large)
+        }
 
         if (!response.ok || !data.publicUrl) {
-          setError(data.error ?? "Erro no upload de uma das imagens");
+          setError(
+            data.error ??
+              `Erro HTTP ${response.status} ao enviar ${rawFile.name}`,
+          );
           continue;
         }
         uploaded.push(data.publicUrl);
@@ -57,8 +65,10 @@ export function MultiMediaUploadField({
       if (uploaded.length > 0) {
         onChange([...values, ...uploaded]);
       }
-    } catch {
-      setError("Falha ao enviar imagens");
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Falha de rede ao enviar imagens",
+      );
     } finally {
       setUploading(false);
       event.target.value = "";

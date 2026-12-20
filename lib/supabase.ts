@@ -36,12 +36,23 @@ export async function uploadMediaFile(
   const path = `${folder}/${Date.now()}-${safeName}`;
 
   const arrayBuffer = await file.arrayBuffer();
-  const { error } = await supabase.storage
+  let { error } = await supabase.storage
     .from(MEDIA_BUCKET)
     .upload(path, arrayBuffer, {
       contentType: file.type || "image/jpeg",
       upsert: false,
     });
+
+  if (error && error.message.toLowerCase().includes("bucket")) {
+    await supabase.storage.createBucket(MEDIA_BUCKET, { public: true });
+    const retry = await supabase.storage
+      .from(MEDIA_BUCKET)
+      .upload(path, arrayBuffer, {
+        contentType: file.type || "image/jpeg",
+        upsert: false,
+      });
+    error = retry.error;
+  }
 
   if (error) {
     throw new Error(`Supabase Storage upload failed: ${error.message}`);

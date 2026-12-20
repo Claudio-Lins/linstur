@@ -3,6 +3,7 @@
 import { useState, type ChangeEvent } from "react";
 import { Upload } from "lucide-react";
 import type { MediaFolder } from "@/lib/supabase";
+import { compressImageForUpload } from "@/lib/client-image";
 
 interface MediaUploadFieldProps {
   label: string;
@@ -32,8 +33,9 @@ export function MediaUploadField({
     setError(null);
 
     try {
+      const fileToUpload = await compressImageForUpload(file);
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", fileToUpload);
       formData.append("folder", folder);
 
       const response = await fetch("/api/admin/upload", {
@@ -41,19 +43,24 @@ export function MediaUploadField({
         body: formData,
       });
 
-      const data = (await response.json()) as {
-        publicUrl?: string;
-        error?: string;
-      };
+      const rawText = await response.text();
+      let data: { publicUrl?: string; error?: string } = {};
+      try {
+        data = JSON.parse(rawText) as { publicUrl?: string; error?: string };
+      } catch {
+        // Resposta não-JSON
+      }
 
       if (!response.ok || !data.publicUrl) {
-        setError(data.error ?? "Erro no upload");
+        setError(data.error ?? `Erro HTTP ${response.status} no upload`);
         return;
       }
 
       onChange(data.publicUrl);
-    } catch {
-      setError("Falha ao enviar imagem");
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Falha de rede ao enviar imagem",
+      );
     } finally {
       setUploading(false);
     }
