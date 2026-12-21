@@ -53,7 +53,7 @@ export interface UiDictionary {
   whatsappCta: string;
   whatsappFloatingLabel: string;
   whatsappDefaultMessage: string;
-  whatsappTourMessage: (tourTitle: string) => string;
+  whatsappTourMessagePrefix: string;
   contactHeading: string;
   policiesHeading: string;
   followInstagram: string;
@@ -116,8 +116,8 @@ const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
     whatsappFloatingLabel: "WhatsApp",
     whatsappDefaultMessage:
       "Olá! Gostaria de saber mais sobre os passeios privativos da LinsTur em Portugal.",
-    whatsappTourMessage: (tourTitle) =>
-      `Olá! Gostaria de informações sobre o passeio: ${tourTitle}`,
+    whatsappTourMessagePrefix:
+      "Olá! Gostaria de informações sobre o passeio:",
     contactHeading: "Contato Direto",
     policiesHeading: "Garantias & Pagamento",
     followInstagram: "Siga no Instagram",
@@ -183,8 +183,8 @@ const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
     whatsappFloatingLabel: "WhatsApp",
     whatsappDefaultMessage:
       "Hello! I would like to know more about LinsTur private tours in Portugal.",
-    whatsappTourMessage: (tourTitle) =>
-      `Hello! I would like more information about the tour: ${tourTitle}`,
+    whatsappTourMessagePrefix:
+      "Hello! I would like more information about the tour:",
     contactHeading: "Direct Contact",
     policiesHeading: "Guarantees & Payment",
     followInstagram: "Follow on Instagram",
@@ -250,8 +250,8 @@ const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
     whatsappFloatingLabel: "WhatsApp",
     whatsappDefaultMessage:
       "¡Hola! Me gustaría saber más sobre los tours privados de LinsTur en Portugal.",
-    whatsappTourMessage: (tourTitle) =>
-      `¡Hola! Me gustaría información sobre el tour: ${tourTitle}`,
+    whatsappTourMessagePrefix:
+      "¡Hola! Me gustaría información sobre el tour:",
     contactHeading: "Contacto Directo",
     policiesHeading: "Garantías y Pago",
     followInstagram: "Seguir en Instagram",

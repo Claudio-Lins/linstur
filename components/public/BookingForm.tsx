@@ -267,7 +267,7 @@ export function BookingForm({
       {whatsappNumber.replace(/\D/g, "") && (
         <a
           href={`https://wa.me/${whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(
-            dict.whatsappTourMessage(tourTitle),
+            `${dict.whatsappTourMessagePrefix} ${tourTitle}`,
           )}`}
           target="_blank"
           rel="noopener noreferrer"

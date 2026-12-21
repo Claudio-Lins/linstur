@@ -323,7 +323,7 @@ export function TourDetailClient({
 
       <WhatsAppFloatingButton
         whatsappNumber={settings.whatsappNumber}
-        message={dict.whatsappTourMessage(title)}
+        message={`${dict.whatsappTourMessagePrefix} ${title}`}
         label={dict.whatsappFloatingLabel}
       />
     </div>
