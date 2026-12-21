@@ -12,14 +12,21 @@ import {
 interface PreferenceSwitchersProps {
   locale: SupportedLocale;
   currency: SupportedCurrency;
+  variant?: "glass" | "solid";
 }
 
 export function PreferenceSwitchers({
   locale,
   currency,
+  variant = "glass",
 }: PreferenceSwitchersProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
+
+  const pillSurface =
+    variant === "solid"
+      ? "border-white/25 bg-zinc-950/90 shadow-lg backdrop-blur-md"
+      : "border-white/20 bg-white/10 backdrop-blur-md";
 
   async function updatePreference(payload: {
     locale?: SupportedLocale;
@@ -43,7 +50,7 @@ export function PreferenceSwitchers({
     >
       {/* Mobile: seletores compactos */}
       <div className="flex items-center gap-1.5 sm:hidden">
-        <label className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">
+        <label className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium text-white ${pillSurface}`}>
           <Globe className="h-3 w-3 text-amber-300" />
           <select
             aria-label="Language"
@@ -61,7 +68,7 @@ export function PreferenceSwitchers({
           </select>
         </label>
 
-        <label className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">
+        <label className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium text-white ${pillSurface}`}>
           <Coins className="h-3 w-3 text-amber-300" />
           <select
             aria-label="Currency"
@@ -83,7 +90,7 @@ export function PreferenceSwitchers({
       </div>
 
       {/* Desktop / Tablet: pílulas completas */}
-      <div className="hidden items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 backdrop-blur-md sm:flex">
+      <div className={`hidden items-center gap-1 rounded-full border px-2.5 py-1 sm:flex ${pillSurface}`}>
         <Globe className="h-3.5 w-3.5 text-white/75" />
         {SUPPORTED_LOCALES.map((loc) => (
           <button
@@ -101,7 +108,7 @@ export function PreferenceSwitchers({
         ))}
       </div>
 
-      <div className="hidden items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 backdrop-blur-md sm:flex">
+      <div className={`hidden items-center gap-1 rounded-full border px-2.5 py-1 sm:flex ${pillSurface}`}>
         <Coins className="h-3.5 w-3.5 text-white/75" />
         {SUPPORTED_CURRENCIES.map((cur) => (
           <button

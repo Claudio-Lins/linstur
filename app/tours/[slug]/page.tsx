@@ -13,6 +13,7 @@ import {
   stopLocaleContentSchema,
   tierLocaleContentSchema,
 } from "@/lib/translations";
+import { getSiteSettings } from "@/lib/site-settings";
 import { TourDetailClient } from "@/components/public/TourDetailClient";
 
 export async function generateMetadata({
@@ -106,10 +107,22 @@ async function TourDetailContent({
     notFound();
   }
 
-  const [ratesPayload, weather] = await Promise.all([
-    getExchangeRates(),
-    getCityWeather(tour.weatherCity, locale),
-  ]);
+  const [ratesPayload, weather, settings, fallbackTestimonials] =
+    await Promise.all([
+      getExchangeRates(),
+      getCityWeather(tour.weatherCity, locale),
+      getSiteSettings(locale),
+      tour.testimonials.length === 0
+        ? prisma.testimonial.findMany({
+            where: { status: "APPROVED", isFeatured: true },
+            orderBy: { createdAt: "desc" },
+            take: 3,
+          })
+        : Promise.resolve([]),
+    ]);
+
+  const effectiveTestimonials =
+    tour.testimonials.length > 0 ? tour.testimonials : fallbackTestimonials;
 
   const tourContent = getLocalizedField(
     tour.translations,
@@ -246,8 +259,9 @@ async function TourDetailContent({
         durationHours={tour.durationHours}
         stops={stops}
         tiers={tiers}
-        testimonials={tour.testimonials}
+        testimonials={effectiveTestimonials}
         weather={weather}
+        settings={settings}
         locale={locale}
         currency={currency}
         dict={dict}

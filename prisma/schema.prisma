@@ -203,3 +203,18 @@ model Testimonial {
   @@index([tourId, status])
   @@map("testimonial")
 }
+
+model SiteSettings {
+  id              String   @id @default("default")
+  companyName     String   @default("LinsTur Portugal")
+  whatsappNumber  String   @default("")
+  phoneDisplay    String   @default("")
+  contactEmail    String   @default("linsturportugal@gmail.com")
+  instagramHandle String   @default("linstur_portugal")
+  rnaatLicense    String   @default("")
+  // Multi-language JSONB: { pt: { aboutTitle, aboutText, paymentInfo, cancellationPolicy }, en: {...}, es: {...} }
+  translations    Json
+  updatedAt       DateTime @updatedAt
+
+  @@map("site_settings")
+}

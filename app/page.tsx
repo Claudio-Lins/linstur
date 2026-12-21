@@ -6,10 +6,14 @@ import { getDictionary } from "@/lib/i18n/dictionary";
 import { getExchangeRates, formatPriceFromEur } from "@/lib/services/currency";
 import { getCityWeather } from "@/lib/services/weather";
 import { getLocalizedField, tourLocaleContentSchema } from "@/lib/translations";
+import { getSiteSettings } from "@/lib/site-settings";
 import { HeroBackground, type HeroSlide } from "@/components/public/HeroBackground";
 import { TopBar } from "@/components/public/TopBar";
 import { TourCard } from "@/components/public/TourCard";
 import { FeaturedTestimonials } from "@/components/public/FeaturedTestimonials";
+import { AboutTrustSection } from "@/components/public/AboutTrustSection";
+import { SiteFooter } from "@/components/public/SiteFooter";
+import { WhatsAppFloatingButton } from "@/components/public/WhatsAppFloatingButton";
 
 const FALLBACK_SLIDES: HeroSlide[] = [
   {
@@ -37,29 +41,36 @@ async function HomeContent() {
   const { locale, currency } = await getUserPreferences();
   const dict = getDictionary(locale);
 
-  const [heroImages, tours, featuredTestimonials, ratesPayload, lisbonWeather] =
-    await Promise.all([
-      prisma.heroImage.findMany({
-        where: { isActive: true },
-        orderBy: { order: "asc" },
-      }),
-      prisma.tour.findMany({
-        where: { isActive: true },
-        orderBy: { order: "asc" },
-        include: {
-          pricingTiers: {
-            orderBy: { priceEur: "asc" },
-          },
+  const [
+    heroImages,
+    tours,
+    featuredTestimonials,
+    ratesPayload,
+    lisbonWeather,
+    settings,
+  ] = await Promise.all([
+    prisma.heroImage.findMany({
+      where: { isActive: true },
+      orderBy: { order: "asc" },
+    }),
+    prisma.tour.findMany({
+      where: { isActive: true },
+      orderBy: { order: "asc" },
+      include: {
+        pricingTiers: {
+          orderBy: { priceEur: "asc" },
         },
-      }),
-      prisma.testimonial.findMany({
-        where: { status: "APPROVED", isFeatured: true },
-        orderBy: { createdAt: "desc" },
-        take: 3,
-      }),
-      getExchangeRates(),
-      getCityWeather("Lisbon", locale),
-    ]);
+      },
+    }),
+    prisma.testimonial.findMany({
+      where: { status: "APPROVED", isFeatured: true },
+      orderBy: { createdAt: "desc" },
+      take: 3,
+    }),
+    getExchangeRates(),
+    getCityWeather("Lisbon", locale),
+    getSiteSettings(locale),
+  ]);
 
   const slides: HeroSlide[] =
     heroImages.length > 0
@@ -74,10 +85,19 @@ async function HomeContent() {
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
-    name: "LinsTur Portugal",
+    name: settings.companyName,
     url: "https://www.linstur.com",
     logo: "https://www.linstur.com/logos/linstur_lg_07.png",
-    description: dict.heroSubtitle,
+    description: settings.aboutText || dict.heroSubtitle,
+    ...(settings.contactEmail ? { email: settings.contactEmail } : {}),
+    ...(settings.phoneDisplay ? { telephone: settings.phoneDisplay } : {}),
+    ...(settings.instagramHandle
+      ? {
+          sameAs: [
+            `https://instagram.com/${settings.instagramHandle.replace(/^@/, "")}`,
+          ],
+        }
+      : {}),
     areaServed: {
       "@type": "Country",
       name: "Portugal",
@@ -155,7 +175,17 @@ async function HomeContent() {
           heading={dict.featuredTestimonials}
           items={featuredTestimonials}
         />
+
+        <AboutTrustSection settings={settings} />
       </main>
+
+      <SiteFooter settings={settings} dict={dict} />
+
+      <WhatsAppFloatingButton
+        whatsappNumber={settings.whatsappNumber}
+        message={dict.whatsappDefaultMessage}
+        label={dict.whatsappFloatingLabel}
+      />
     </div>
   );
 }

@@ -50,6 +50,13 @@ export interface UiDictionary {
   freeEntry: string;
   entryFeePrefix: string;
   ticketsNotIncludedNote: string;
+  whatsappCta: string;
+  whatsappFloatingLabel: string;
+  whatsappDefaultMessage: string;
+  whatsappTourMessage: (tourTitle: string) => string;
+  contactHeading: string;
+  policiesHeading: string;
+  followInstagram: string;
   statusLabels: Record<"NEW" | "CONTACTED" | "CONFIRMED" | "ARCHIVED", string>;
 }
 
@@ -105,6 +112,15 @@ const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
     entryFeePrefix: "Entrada:",
     ticketsNotIncludedNote:
       "* Ingressos de monumentos, museus e vinícolas não estão incluídos no valor do veículo.",
+    whatsappCta: "Falar agora no WhatsApp",
+    whatsappFloatingLabel: "WhatsApp",
+    whatsappDefaultMessage:
+      "Olá! Gostaria de saber mais sobre os passeios privativos da LinsTur em Portugal.",
+    whatsappTourMessage: (tourTitle) =>
+      `Olá! Gostaria de informações sobre o passeio: ${tourTitle}`,
+    contactHeading: "Contato Direto",
+    policiesHeading: "Garantias & Pagamento",
+    followInstagram: "Siga no Instagram",
     statusLabels: {
       NEW: "Recebido",
       CONTACTED: "Em contacto",
@@ -163,6 +179,15 @@ const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
     entryFeePrefix: "Ticket:",
     ticketsNotIncludedNote:
       "* Entrance tickets for monuments, museums and wineries are not included in the vehicle rate.",
+    whatsappCta: "Chat on WhatsApp",
+    whatsappFloatingLabel: "WhatsApp",
+    whatsappDefaultMessage:
+      "Hello! I would like to know more about LinsTur private tours in Portugal.",
+    whatsappTourMessage: (tourTitle) =>
+      `Hello! I would like more information about the tour: ${tourTitle}`,
+    contactHeading: "Direct Contact",
+    policiesHeading: "Guarantees & Payment",
+    followInstagram: "Follow on Instagram",
     statusLabels: {
       NEW: "Received",
       CONTACTED: "In contact",
@@ -221,6 +246,15 @@ const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
     entryFeePrefix: "Entrada:",
     ticketsNotIncludedNote:
       "* Las entradas a monumentos, museos y bodegas no están incluidas en la tarifa del vehículo.",
+    whatsappCta: "Hablar por WhatsApp",
+    whatsappFloatingLabel: "WhatsApp",
+    whatsappDefaultMessage:
+      "¡Hola! Me gustaría saber más sobre los tours privados de LinsTur en Portugal.",
+    whatsappTourMessage: (tourTitle) =>
+      `¡Hola! Me gustaría información sobre el tour: ${tourTitle}`,
+    contactHeading: "Contacto Directo",
+    policiesHeading: "Garantías y Pago",
+    followInstagram: "Seguir en Instagram",
     statusLabels: {
       NEW: "Recibido",
       CONTACTED: "En contacto",

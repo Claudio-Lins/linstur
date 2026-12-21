@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2, MessageCircle, Send } from "lucide-react";
 import { signIn, useSession } from "@/lib/auth-client";
 import type { UiDictionary } from "@/lib/i18n/dictionary";
 import type { SupportedLocale } from "@/lib/translations";
@@ -17,6 +17,8 @@ export interface PricingTierOption {
 
 interface BookingFormProps {
   tourId: string;
+  tourTitle: string;
+  whatsappNumber: string;
   tiers: PricingTierOption[];
   locale: SupportedLocale;
   currency: SupportedCurrency;
@@ -25,6 +27,8 @@ interface BookingFormProps {
 
 export function BookingForm({
   tourId,
+  tourTitle,
+  whatsappNumber,
   tiers,
   locale,
   currency,
@@ -259,6 +263,20 @@ export function BookingForm({
           {status === "submitting" ? dict.bookingSending : dict.bookingSubmit}
         </span>
       </button>
+
+      {whatsappNumber.replace(/\D/g, "") && (
+        <a
+          href={`https://wa.me/${whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(
+            dict.whatsappTourMessage(tourTitle),
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-4 py-2.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25"
+        >
+          <MessageCircle className="h-4 w-4" />
+          <span>{dict.whatsappCta}</span>
+        </a>
+      )}
     </form>
   );
 }

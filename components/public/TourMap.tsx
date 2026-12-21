@@ -233,7 +233,8 @@ export function TourMap({
             className: "linstour-popup",
             maxWidth: 380,
             minWidth: 260,
-            autoPanPadding: [30, 30],
+            autoPanPaddingTopLeft: [40, 80],
+            autoPanPaddingBottomRight: [40, 40],
           });
 
         marker.on("click", () => {
@@ -245,8 +246,9 @@ export function TourMap({
 
       if (latLngs.length > 1) {
         map.fitBounds(L.latLngBounds(latLngs), {
-          padding: [70, 70],
-          maxZoom: 12,
+          paddingTopLeft: [60, 100],
+          paddingBottomRight: [60, 60],
+          maxZoom: 13,
         });
       }
 
@@ -256,11 +258,6 @@ export function TourMap({
         map.invalidateSize();
       });
       resizeObserver.observe(containerRef.current);
-
-      const initialMarker = currentMarkers.get(stops[0].id);
-      if (initialMarker) {
-        initialMarker.openPopup();
-      }
     });
 
     return () => {
@@ -282,7 +279,11 @@ export function TourMap({
     const marker = markersRef.current.get(selectedStopId);
     if (!target || !marker) return;
 
-    map.flyTo([target.latitude, target.longitude], 11, {
+    for (const [id, m] of markersRef.current.entries()) {
+      m.setZIndexOffset(id === selectedStopId ? 1000 : 0);
+    }
+
+    map.flyTo([target.latitude, target.longitude], 13, {
       duration: 0.8,
     });
     marker.openPopup();

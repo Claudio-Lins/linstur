@@ -10,6 +10,7 @@ import {
   LogOut,
   Map,
   MessageSquareQuote,
+  Settings,
 } from "lucide-react";
 import { signOut } from "@/lib/auth-client";
 
@@ -19,6 +20,7 @@ const NAV_ITEMS = [
   { href: "/admin/hero", label: "Imagens Hero", icon: ImageIcon },
   { href: "/admin/inquiries", label: "Solicitações", icon: Inbox },
   { href: "/admin/testimonials", label: "Depoimentos", icon: MessageSquareQuote },
+  { href: "/admin/settings", label: "Configurações", icon: Settings },
 ];
 
 export function AdminNav({ userEmail }: { userEmail: string }) {

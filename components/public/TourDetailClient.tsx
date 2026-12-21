@@ -2,11 +2,22 @@
 
 import { useCallback, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Clock, MapPin, Sparkles, Star, Ticket } from "lucide-react";
+import {
+  ArrowLeft,
+  CalendarCheck2,
+  Clock,
+  CreditCard,
+  MapPin,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Ticket,
+} from "lucide-react";
 import type { UiDictionary } from "@/lib/i18n/dictionary";
 import { formatStopDuration, type SupportedLocale } from "@/lib/translations";
 import type { SupportedCurrency } from "@/lib/services/currency";
 import type { WeatherInfo } from "@/lib/services/weather";
+import type { ResolvedSiteSettings } from "@/lib/site-settings";
 import { TourMap, type MapStopItem } from "@/components/public/TourMap";
 import { WeatherBadge } from "@/components/public/WeatherBadge";
 import { PreferenceSwitchers } from "@/components/public/PreferenceSwitchers";
@@ -15,6 +26,7 @@ import {
   type PricingTierOption,
 } from "@/components/public/BookingForm";
 import { TestimonialForm } from "@/components/public/TestimonialForm";
+import { WhatsAppFloatingButton } from "@/components/public/WhatsAppFloatingButton";
 import type { PublicTestimonialItem } from "@/components/public/FeaturedTestimonials";
 
 interface TourDetailClientProps {
@@ -28,6 +40,7 @@ interface TourDetailClientProps {
   tiers: PricingTierOption[];
   testimonials: PublicTestimonialItem[];
   weather: WeatherInfo | null;
+  settings: ResolvedSiteSettings;
   locale: SupportedLocale;
   currency: SupportedCurrency;
   dict: UiDictionary;
@@ -44,13 +57,12 @@ export function TourDetailClient({
   tiers,
   testimonials,
   weather,
+  settings,
   locale,
   currency,
   dict,
 }: TourDetailClientProps) {
-  const [selectedStopId, setSelectedStopId] = useState<string | null>(
-    stops[0]?.id ?? null,
-  );
+  const [selectedStopId, setSelectedStopId] = useState<string | null>(null);
 
   const handleSelectStop = useCallback((stopId: string) => {
     setSelectedStopId(stopId);
@@ -91,15 +103,19 @@ export function TourDetailClient({
           </Link>
 
           <div className="pointer-events-auto flex flex-wrap items-center gap-2">
-            <WeatherBadge weather={weather} />
-            <PreferenceSwitchers locale={locale} currency={currency} />
+            <WeatherBadge weather={weather} variant="solid" />
+            <PreferenceSwitchers
+              locale={locale}
+              currency={currency}
+              variant="solid"
+            />
           </div>
         </div>
       </div>
 
       {/* Barra Lateral Fixa (Detalhes, Itinerário, Preços, Reserva & Depoimentos) */}
       <aside className="w-full border-t border-white/10 bg-zinc-950/95 backdrop-blur-xl lg:h-full lg:w-[460px] lg:overflow-y-auto lg:border-l lg:border-t-0 xl:w-[500px]">
-        <div className="space-y-8 p-5 sm:p-6">
+        <div className="space-y-8 p-5 pb-20 sm:p-6 sm:pb-24">
           {/* Cabeçalho do Passeio */}
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -231,6 +247,24 @@ export function TourDetailClient({
             </div>
           )}
 
+          {/* Sinais de Confiança: Cancelamento, Pagamento e Licença */}
+          <div className="space-y-2.5 rounded-2xl border border-white/10 bg-white/5 p-4 text-xs">
+            <div className="flex items-start gap-2 text-emerald-300">
+              <CalendarCheck2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              <span>{settings.cancellationPolicy}</span>
+            </div>
+            <div className="flex items-start gap-2 text-zinc-300">
+              <CreditCard className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300" />
+              <span>{settings.paymentInfo}</span>
+            </div>
+            {settings.rnaatLicense && (
+              <div className="flex items-start gap-2 text-amber-300">
+                <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                <span>{settings.rnaatLicense}</span>
+              </div>
+            )}
+          </div>
+
           {/* Formulário de Reserva */}
           <div className="rounded-2xl border border-white/15 bg-white/5 p-5">
             <h2 className="mb-4 text-sm font-semibold text-white">
@@ -238,6 +272,8 @@ export function TourDetailClient({
             </h2>
             <BookingForm
               tourId={tourId}
+              tourTitle={title}
+              whatsappNumber={settings.whatsappNumber}
               tiers={tiers}
               locale={locale}
               currency={currency}
@@ -251,9 +287,7 @@ export function TourDetailClient({
               {dict.testimonialsTitle}
             </h2>
 
-            {testimonials.length === 0 ? (
-              <p className="text-xs text-zinc-400">{dict.noTestimonialsYet}</p>
-            ) : (
+            {testimonials.length > 0 && (
               <div className="space-y-3">
                 {testimonials.map((item) => (
                   <article
@@ -286,6 +320,12 @@ export function TourDetailClient({
           </div>
         </div>
       </aside>
+
+      <WhatsAppFloatingButton
+        whatsappNumber={settings.whatsappNumber}
+        message={dict.whatsappTourMessage(title)}
+        label={dict.whatsappFloatingLabel}
+      />
     </div>
   );
 }
