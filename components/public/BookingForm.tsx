@@ -1,5 +1,7 @@
 "use client";
 
+// components/public/BookingForm.tsx
+
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { CheckCircle2, MessageCircle, Send } from "lucide-react";
@@ -98,9 +100,9 @@ export function BookingForm({
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-4 text-sm text-emerald-200">
+      <div className="rounded-2xl border border-success-border bg-success-soft-bg p-4 text-sm text-success">
         <div className="flex items-start gap-2.5">
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success" />
           <p>{dict.bookingSuccess}</p>
         </div>
       </div>
@@ -110,13 +112,13 @@ export function BookingForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
       {session?.user ? (
-        <div className="flex items-center justify-between rounded-xl border border-emerald-400/25 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-200">
+        <div className="flex items-center justify-between rounded-xl border border-success-border bg-success-soft-bg px-3 py-2 text-xs text-success">
           <span>
             {dict.signedInAs} <strong>{session.user.name}</strong>
           </span>
           <Link
             href="/minhas-reservas"
-            className="font-medium text-amber-300 underline-offset-2 hover:underline"
+            className="font-medium text-accent underline-offset-2 hover:underline"
           >
             {dict.myBookings}
           </Link>
@@ -125,7 +127,7 @@ export function BookingForm({
         <button
           type="button"
           onClick={handleGoogleAutofill}
-          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-medium text-white/90 transition hover:bg-white/10"
+          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-surface-border bg-surface-soft px-3 py-2 text-xs font-medium text-foreground/90 transition hover:bg-surface-hover"
         >
           <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" aria-hidden="true">
             <path
@@ -151,13 +153,13 @@ export function BookingForm({
 
       {tiers.length > 0 && (
         <div>
-          <label className="mb-1 block text-xs text-white/70">
+          <label className="mb-1 block text-xs text-foreground/70">
             {dict.bookingTier}
           </label>
           <select
             value={pricingTierId}
             onChange={(e) => setPricingTierId(e.target.value)}
-            className="w-full rounded-xl border border-white/15 bg-zinc-900/90 px-3 py-2 text-sm text-white outline-none focus:border-amber-300"
+            className="w-full rounded-xl border border-surface-border bg-input px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
           >
             {tiers.map((tier) => (
               <option key={tier.id} value={tier.id}>
@@ -170,7 +172,7 @@ export function BookingForm({
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
-          <label className="mb-1 block text-xs text-white/70">
+          <label className="mb-1 block text-xs text-foreground/70">
             {dict.bookingName}
           </label>
           <input
@@ -179,11 +181,11 @@ export function BookingForm({
             minLength={2}
             value={effectiveName}
             onChange={(e) => setCustomerName(e.target.value)}
-            className="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white outline-none focus:border-amber-300"
+            className="w-full rounded-xl border border-surface-border bg-surface-soft px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs text-white/70">
+          <label className="mb-1 block text-xs text-foreground/70">
             {dict.bookingEmail}
           </label>
           <input
@@ -191,14 +193,14 @@ export function BookingForm({
             required
             value={effectiveEmail}
             onChange={(e) => setCustomerEmail(e.target.value)}
-            className="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white outline-none focus:border-amber-300"
+            className="w-full rounded-xl border border-surface-border bg-surface-soft px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div>
-          <label className="mb-1 block text-xs text-white/70">
+          <label className="mb-1 block text-xs text-foreground/70">
             {dict.bookingPhone}
           </label>
           <input
@@ -206,11 +208,11 @@ export function BookingForm({
             required
             value={customerPhone}
             onChange={(e) => setCustomerPhone(e.target.value)}
-            className="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white outline-none focus:border-amber-300"
+            className="w-full rounded-xl border border-surface-border bg-surface-soft px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs text-white/70">
+          <label className="mb-1 block text-xs text-foreground/70">
             {dict.bookingDate}
           </label>
           <input
@@ -218,11 +220,11 @@ export function BookingForm({
             required
             value={preferredDate}
             onChange={(e) => setPreferredDate(e.target.value)}
-            className="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white outline-none focus:border-amber-300"
+            className="w-full rounded-xl border border-surface-border bg-surface-soft px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs text-white/70">
+          <label className="mb-1 block text-xs text-foreground/70">
             {dict.bookingGuests}
           </label>
           <input
@@ -232,31 +234,31 @@ export function BookingForm({
             required
             value={guestsCount}
             onChange={(e) => setGuestsCount(Number(e.target.value))}
-            className="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white outline-none focus:border-amber-300"
+            className="w-full rounded-xl border border-surface-border bg-surface-soft px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
           />
         </div>
       </div>
 
       <div>
-        <label className="mb-1 block text-xs text-white/70">
+        <label className="mb-1 block text-xs text-foreground/70">
           {dict.bookingNotes}
         </label>
         <textarea
           rows={2}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          className="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm text-white outline-none focus:border-amber-300"
+          className="w-full rounded-xl border border-surface-border bg-surface-soft px-3 py-2 text-sm text-foreground outline-none focus:border-accent"
         />
       </div>
 
       {status === "error" && (
-        <p className="text-xs text-rose-400">{dict.bookingError}</p>
+        <p className="text-xs text-danger">{dict.bookingError}</p>
       )}
 
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-amber-300 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-amber-200 disabled:opacity-60"
+        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-foreground transition hover:opacity-90 disabled:opacity-60"
       >
         <Send className="h-4 w-4" />
         <span>
@@ -271,7 +273,7 @@ export function BookingForm({
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-4 py-2.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-success-border bg-success-soft-bg px-4 py-2.5 text-xs font-semibold text-success transition hover:bg-success-soft-bg"
         >
           <MessageCircle className="h-4 w-4" />
           <span>{dict.whatsappCta}</span>

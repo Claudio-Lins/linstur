@@ -1,5 +1,7 @@
 "use client";
 
+// components/public/GoogleUserMenu.tsx
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LogOut, UserCheck } from "lucide-react";
@@ -26,9 +28,9 @@ export function GoogleUserMenu({
     <div className="flex items-center gap-1.5">
       <Link
         href="/minhas-reservas"
-        className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs text-white/90 backdrop-blur-md transition hover:border-white/35 hover:bg-white/20"
+        className="inline-flex items-center gap-1.5 rounded-full border border-surface-border bg-surface px-3 py-1.5 text-xs text-foreground/90 backdrop-blur-md transition hover:border-surface-border-strong hover:bg-surface-hover"
       >
-        <UserCheck className="h-3.5 w-3.5 text-amber-300" />
+        <UserCheck className="h-3.5 w-3.5 text-accent" />
         <span>
           {session?.user?.name
             ? `${myBookingsLabel} (${session.user.name.split(" ")[0]})`
@@ -42,7 +44,7 @@ export function GoogleUserMenu({
           onClick={handleSignOut}
           title={signOutLabel}
           aria-label={signOutLabel}
-          className="cursor-pointer rounded-full border border-white/15 bg-white/5 p-1.5 text-white/70 backdrop-blur-md transition hover:bg-white/15 hover:text-white"
+          className="cursor-pointer rounded-full border border-surface-border bg-surface-soft p-1.5 text-foreground/70 backdrop-blur-md transition hover:bg-surface-hover hover:text-foreground"
         >
           <LogOut className="h-3.5 w-3.5" />
         </button>

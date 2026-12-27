@@ -1,3 +1,4 @@
+// components/public/TourCard.tsx
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 
@@ -27,7 +28,7 @@ export function TourCard({
   return (
     <Link
       href={`/tours/${slug}`}
-      className="group flex flex-col overflow-hidden rounded-3xl border border-white/20 bg-white/10 shadow-2xl backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-white/35 hover:bg-white/15"
+      className="group flex flex-col overflow-hidden rounded-3xl border border-surface-border bg-surface shadow-2xl backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-surface-border-strong hover:bg-surface-hover"
     >
       <div className="relative h-48 w-full overflow-hidden">
         <img
@@ -47,33 +48,33 @@ export function TourCard({
 
       <div className="flex flex-1 flex-col justify-between p-5">
         <div>
-          <h2 className="text-lg font-semibold leading-snug text-white">
+          <h2 className="text-lg font-semibold leading-snug text-foreground">
             {title}
           </h2>
           {subtitle && (
-            <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/75">
+            <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-foreground/75">
               {subtitle}
             </p>
           )}
         </div>
 
-        <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-4">
+        <div className="mt-5 flex items-center justify-between border-t border-surface-border pt-4">
           <div>
             {formattedMinPrice && (
               <>
-                <span className="block text-[11px] uppercase tracking-wider text-white/60">
+                <span className="block text-[11px] uppercase tracking-wider text-foreground/60">
                   {fromPriceLabel}
                 </span>
-                <span className="text-base font-semibold text-amber-300">
+                <span className="text-base font-semibold text-accent">
                   {formattedMinPrice}
                 </span>
               </>
             )}
           </div>
 
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white transition group-hover:translate-x-0.5">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground transition group-hover:translate-x-0.5">
             {ctaLabel}
-            <ArrowRight className="h-3.5 w-3.5 text-amber-300" />
+            <ArrowRight className="h-3.5 w-3.5 text-accent" />
           </span>
         </div>
       </div>

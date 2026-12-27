@@ -1,7 +1,28 @@
+// app/layout.tsx
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 
 const SITE_URL = "https://www.linstur.com";
+
+// ALTERAÇÃO (tema claro/escuro): roda antes da pintura para não piscar
+// o tema errado. Primeira visita segue o aparelho; a escolha manual
+// guardada em localStorage vence nas visitas seguintes.
+const THEME_INIT_SCRIPT = `(function () {
+  try {
+    var stored = window.localStorage.getItem('linstur-theme');
+    var theme =
+      stored === 'light' || stored === 'dark'
+        ? stored
+        : window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  } catch (error) {
+    document.documentElement.dataset.theme = 'light';
+  }
+})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -60,8 +81,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-zinc-950 text-zinc-100 font-sans selection:bg-amber-400/30 selection:text-white">
+    <html lang="pt" className="h-full antialiased" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col bg-background text-foreground font-sans selection:bg-accent-soft-bg selection:text-foreground">
+        <Script
+          id="linstur-theme-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
+        />
         {children}
       </body>
     </html>

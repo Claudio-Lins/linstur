@@ -1,5 +1,7 @@
 "use client";
 
+// components/public/HeroBackground.tsx
+
 import { useEffect, useState } from "react";
 import { MapPin } from "lucide-react";
 
@@ -32,7 +34,7 @@ export function HeroBackground({ slides }: HeroBackgroundProps) {
   const current = slides[activeIndex];
 
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden bg-zinc-950">
+    <div className="fixed inset-0 -z-10 overflow-hidden bg-background">
       {slides.map((slide, idx) => (
         <div
           key={slide.id}
@@ -45,7 +47,7 @@ export function HeroBackground({ slides }: HeroBackgroundProps) {
       ))}
 
       {/* Gradiente minimalista para garantir legibilidade sobre qualquer foto */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80" />
+      <div className="hero-overlay absolute inset-0" />
 
       {current && (current.title || current.location) && (
         <div className="fixed bottom-4 right-6 hidden items-center gap-1.5 rounded-full border border-white/15 bg-black/35 px-3 py-1 text-[11px] text-white/75 backdrop-blur-md md:inline-flex">

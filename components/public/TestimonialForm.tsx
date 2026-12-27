@@ -1,5 +1,7 @@
 "use client";
 
+// components/public/TestimonialForm.tsx
+
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, Star } from "lucide-react";
 import type { UiDictionary } from "@/lib/i18n/dictionary";
@@ -61,9 +63,9 @@ export function TestimonialForm({
 
   if (status === "success") {
     return (
-      <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-3 text-xs text-emerald-200">
+      <div className="rounded-xl border border-success-border bg-success-soft-bg p-3 text-xs text-success">
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-success" />
           <p>{dict.reviewSuccess}</p>
         </div>
       </div>
@@ -71,8 +73,8 @@ export function TestimonialForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3 rounded-2xl border border-white/10 bg-white/5 p-4">
-      <h4 className="text-xs font-semibold uppercase tracking-wider text-white/80">
+    <form onSubmit={handleSubmit} className="space-y-3 rounded-2xl border border-surface-border bg-surface-soft p-4">
+      <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground/80">
         {dict.leaveReviewTitle}
       </h4>
 
@@ -95,19 +97,19 @@ export function TestimonialForm({
           placeholder={dict.reviewName}
           value={authorName}
           onChange={(e) => setAuthorName(e.target.value)}
-          className="w-full rounded-lg border border-white/15 bg-zinc-900/70 px-3 py-2 text-xs text-white outline-none focus:border-amber-300"
+          className="w-full rounded-lg border border-surface-border bg-input px-3 py-2 text-xs text-foreground outline-none focus:border-accent"
         />
         <input
           type="text"
           placeholder={dict.reviewCity}
           value={authorCity}
           onChange={(e) => setAuthorCity(e.target.value)}
-          className="w-full rounded-lg border border-white/15 bg-zinc-900/70 px-3 py-2 text-xs text-white outline-none focus:border-amber-300"
+          className="w-full rounded-lg border border-surface-border bg-input px-3 py-2 text-xs text-foreground outline-none focus:border-accent"
         />
       </div>
 
       <div className="flex items-center gap-2">
-        <span className="text-xs text-white/70">{dict.reviewRating}:</span>
+        <span className="text-xs text-foreground/70">{dict.reviewRating}:</span>
         <div className="flex items-center gap-1">
           {[1, 2, 3, 4, 5].map((value) => (
             <button
@@ -120,8 +122,8 @@ export function TestimonialForm({
               <Star
                 className={`h-4 w-4 ${
                   value <= rating
-                    ? "fill-amber-300 text-amber-300"
-                    : "text-white/25"
+                    ? "fill-accent text-accent"
+                    : "text-foreground/25"
                 }`}
               />
             </button>
@@ -136,17 +138,17 @@ export function TestimonialForm({
         placeholder={dict.reviewComment}
         value={comment}
         onChange={(e) => setComment(e.target.value)}
-        className="w-full rounded-lg border border-white/15 bg-zinc-900/70 px-3 py-2 text-xs text-white outline-none focus:border-amber-300"
+        className="w-full rounded-lg border border-surface-border bg-input px-3 py-2 text-xs text-foreground outline-none focus:border-accent"
       />
 
       {status === "error" && (
-        <p className="text-xs text-rose-400">{dict.reviewError}</p>
+        <p className="text-xs text-danger">{dict.reviewError}</p>
       )}
 
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full cursor-pointer rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-xs font-medium text-white transition hover:bg-white/20 disabled:opacity-60"
+        className="w-full cursor-pointer rounded-lg border border-surface-border bg-surface px-3 py-2 text-xs font-medium text-foreground transition hover:bg-surface-hover disabled:opacity-60"
       >
         {dict.reviewSubmit}
       </button>

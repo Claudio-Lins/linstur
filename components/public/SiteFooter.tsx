@@ -1,3 +1,4 @@
+// components/public/SiteFooter.tsx
 import { Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import type { ResolvedSiteSettings } from "@/lib/site-settings";
 import type { UiDictionary } from "@/lib/i18n/dictionary";
@@ -12,7 +13,7 @@ export function SiteFooter({ settings, dict }: SiteFooterProps) {
   const cleanInstagram = settings.instagramHandle.replace(/^@/, "");
 
   return (
-    <footer className="relative z-10 border-t border-white/15 bg-black/55 backdrop-blur-xl">
+    <footer className="relative z-10 border-t border-surface-border bg-footer backdrop-blur-xl">
       <div className="mx-auto grid max-w-7xl gap-8 px-6 py-10 md:grid-cols-3">
         {/* Identificação da empresa */}
         <div className="space-y-3">
@@ -23,28 +24,28 @@ export function SiteFooter({ settings, dict }: SiteFooterProps) {
               className="h-10 w-auto"
             />
             <div>
-              <p className="text-sm font-semibold text-white">
+              <p className="text-sm font-semibold text-foreground">
                 {settings.companyName}
               </p>
               {settings.rnaatLicense && (
-                <p className="inline-flex items-center gap-1 text-[11px] text-amber-300">
+                <p className="inline-flex items-center gap-1 text-[11px] text-accent">
                   <ShieldCheck className="h-3 w-3" />
                   {settings.rnaatLicense}
                 </p>
               )}
             </div>
           </div>
-          <p className="text-xs leading-relaxed text-white/65">
+          <p className="text-xs leading-relaxed text-foreground/65">
             {dict.brandTagline}
           </p>
         </div>
 
         {/* Contato Direto */}
         <div className="space-y-2.5">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-white/70">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground/70">
             {dict.contactHeading}
           </h3>
-          <div className="flex flex-col gap-2 text-xs text-white/80">
+          <div className="flex flex-col gap-2 text-xs text-foreground/80">
             {whatsappDigits && (
               <a
                 href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
@@ -52,9 +53,9 @@ export function SiteFooter({ settings, dict }: SiteFooterProps) {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 transition hover:text-emerald-300"
+                className="inline-flex items-center gap-2 transition hover:text-success"
               >
-                <MessageCircle className="h-3.5 w-3.5 text-emerald-400" />
+                <MessageCircle className="h-3.5 w-3.5 text-success" />
                 <span>
                   WhatsApp{settings.phoneDisplay ? ` · ${settings.phoneDisplay}` : ""}
                 </span>
@@ -63,18 +64,18 @@ export function SiteFooter({ settings, dict }: SiteFooterProps) {
             {settings.phoneDisplay && !whatsappDigits && (
               <a
                 href={`tel:${settings.phoneDisplay.replace(/\s+/g, "")}`}
-                className="inline-flex items-center gap-2 transition hover:text-white"
+                className="inline-flex items-center gap-2 transition hover:text-foreground"
               >
-                <Phone className="h-3.5 w-3.5 text-amber-300" />
+                <Phone className="h-3.5 w-3.5 text-accent" />
                 <span>{settings.phoneDisplay}</span>
               </a>
             )}
             {settings.contactEmail && (
               <a
                 href={`mailto:${settings.contactEmail}`}
-                className="inline-flex items-center gap-2 transition hover:text-white"
+                className="inline-flex items-center gap-2 transition hover:text-foreground"
               >
-                <Mail className="h-3.5 w-3.5 text-amber-300" />
+                <Mail className="h-3.5 w-3.5 text-accent" />
                 <span>{settings.contactEmail}</span>
               </a>
             )}
@@ -83,10 +84,10 @@ export function SiteFooter({ settings, dict }: SiteFooterProps) {
                 href={`https://instagram.com/${cleanInstagram}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 transition hover:text-pink-300"
+                className="inline-flex items-center gap-2 transition hover:text-brand-pink"
               >
                 <svg
-                  className="h-3.5 w-3.5 text-pink-400"
+                  className="h-3.5 w-3.5 text-brand-pink"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -107,13 +108,13 @@ export function SiteFooter({ settings, dict }: SiteFooterProps) {
 
         {/* Garantias & Pagamento */}
         <div className="space-y-2.5">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-white/70">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground/70">
             {dict.policiesHeading}
           </h3>
-          <p className="text-xs leading-relaxed text-white/80">
+          <p className="text-xs leading-relaxed text-foreground/80">
             {settings.paymentInfo}
           </p>
-          <p className="text-xs leading-relaxed text-emerald-300/90">
+          <p className="text-xs leading-relaxed text-success">
             {settings.cancellationPolicy}
           </p>
         </div>

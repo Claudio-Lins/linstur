@@ -1,5 +1,7 @@
 "use client";
 
+// components/public/PreferenceSwitchers.tsx
+
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { Globe, Coins } from "lucide-react";
@@ -25,8 +27,8 @@ export function PreferenceSwitchers({
 
   const pillSurface =
     variant === "solid"
-      ? "border-white/25 bg-zinc-950/90 shadow-lg backdrop-blur-md"
-      : "border-white/20 bg-white/10 backdrop-blur-md";
+      ? "border-surface-border bg-background/90 shadow-lg backdrop-blur-md"
+      : "border-surface-border bg-surface backdrop-blur-md";
 
   async function updatePreference(payload: {
     locale?: SupportedLocale;
@@ -50,26 +52,26 @@ export function PreferenceSwitchers({
     >
       {/* Mobile: seletores compactos */}
       <div className="flex items-center gap-1.5 sm:hidden">
-        <label className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium text-white ${pillSurface}`}>
-          <Globe className="h-3 w-3 text-amber-300" />
+        <label className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium text-foreground ${pillSurface}`}>
+          <Globe className="h-3 w-3 text-accent" />
           <select
             aria-label="Language"
             value={locale}
             onChange={(e) =>
               updatePreference({ locale: e.target.value as SupportedLocale })
             }
-            className="cursor-pointer bg-transparent text-xs font-semibold uppercase text-white outline-none"
+            className="cursor-pointer bg-transparent text-xs font-semibold uppercase text-foreground outline-none"
           >
             {SUPPORTED_LOCALES.map((loc) => (
-              <option key={loc} value={loc} className="bg-zinc-900 text-white">
+              <option key={loc} value={loc} className="bg-background text-foreground">
                 {loc.toUpperCase()}
               </option>
             ))}
           </select>
         </label>
 
-        <label className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium text-white ${pillSurface}`}>
-          <Coins className="h-3 w-3 text-amber-300" />
+        <label className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium text-foreground ${pillSurface}`}>
+          <Coins className="h-3 w-3 text-accent" />
           <select
             aria-label="Currency"
             value={currency}
@@ -78,10 +80,10 @@ export function PreferenceSwitchers({
                 currency: e.target.value as SupportedCurrency,
               })
             }
-            className="cursor-pointer bg-transparent text-xs font-semibold uppercase text-white outline-none"
+            className="cursor-pointer bg-transparent text-xs font-semibold uppercase text-foreground outline-none"
           >
             {SUPPORTED_CURRENCIES.map((cur) => (
-              <option key={cur} value={cur} className="bg-zinc-900 text-white">
+              <option key={cur} value={cur} className="bg-background text-foreground">
                 {cur}
               </option>
             ))}
@@ -91,7 +93,7 @@ export function PreferenceSwitchers({
 
       {/* Desktop / Tablet: pílulas completas */}
       <div className={`hidden items-center gap-1 rounded-full border px-2.5 py-1 sm:flex ${pillSurface}`}>
-        <Globe className="h-3.5 w-3.5 text-white/75" />
+        <Globe className="h-3.5 w-3.5 text-foreground/75" />
         {SUPPORTED_LOCALES.map((loc) => (
           <button
             key={loc}
@@ -99,8 +101,8 @@ export function PreferenceSwitchers({
             onClick={() => updatePreference({ locale: loc })}
             className={`cursor-pointer rounded-full px-1.5 py-0.5 text-xs font-medium uppercase transition ${
               locale === loc
-                ? "bg-white text-zinc-950"
-                : "text-white/80 hover:text-white"
+                ? "bg-foreground text-background"
+                : "text-foreground/80 hover:text-foreground"
             }`}
           >
             {loc}
@@ -109,7 +111,7 @@ export function PreferenceSwitchers({
       </div>
 
       <div className={`hidden items-center gap-1 rounded-full border px-2.5 py-1 sm:flex ${pillSurface}`}>
-        <Coins className="h-3.5 w-3.5 text-white/75" />
+        <Coins className="h-3.5 w-3.5 text-foreground/75" />
         {SUPPORTED_CURRENCIES.map((cur) => (
           <button
             key={cur}
@@ -117,8 +119,8 @@ export function PreferenceSwitchers({
             onClick={() => updatePreference({ currency: cur })}
             className={`cursor-pointer rounded-full px-1.5 py-0.5 text-xs font-medium transition ${
               currency === cur
-                ? "bg-white text-zinc-950"
-                : "text-white/80 hover:text-white"
+                ? "bg-foreground text-background"
+                : "text-foreground/80 hover:text-foreground"
             }`}
           >
             {cur}

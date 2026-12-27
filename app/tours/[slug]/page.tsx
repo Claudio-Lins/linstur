@@ -1,3 +1,4 @@
+// app/tours/[slug]/page.tsx
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { connection } from "next/server";
@@ -278,8 +279,8 @@ export default function TourDetailPage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-zinc-950 text-white flex items-center justify-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-amber-300" />
+        <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-surface-border border-t-accent" />
         </div>
       }
     >

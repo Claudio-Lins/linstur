@@ -1,3 +1,4 @@
+// app/minhas-reservas/page.tsx
 import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
@@ -12,15 +13,16 @@ import {
   tierLocaleContentSchema,
 } from "@/lib/translations";
 import { MyBookingsLoginPrompt } from "@/components/public/MyBookingsLoginPrompt";
+import { ThemeToggle } from "@/components/public/ThemeToggle";
 
 const STATUS_BADGE: Record<
   "NEW" | "CONTACTED" | "CONFIRMED" | "ARCHIVED",
   string
 > = {
-  NEW: "bg-amber-300/20 text-amber-300",
-  CONTACTED: "bg-sky-500/20 text-sky-300",
-  CONFIRMED: "bg-emerald-500/20 text-emerald-300",
-  ARCHIVED: "bg-zinc-700 text-zinc-300",
+  NEW: "bg-accent-soft-bg text-accent",
+  CONTACTED: "bg-info-soft-bg text-info",
+  CONFIRMED: "bg-success-soft-bg text-success",
+  ARCHIVED: "bg-surface-strong text-muted-foreground",
 };
 
 async function MyBookingsContent() {
@@ -34,19 +36,22 @@ async function MyBookingsContent() {
   if (!session) {
     return (
       <div className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-6 py-16">
-        <Link
-          href="/"
-          className="mb-8 inline-flex items-center gap-2 text-xs text-zinc-400 transition hover:text-white"
-        >
-          <ArrowLeft className="h-3.5 w-3.5 text-amber-300" />
-          <span>{dict.backToHome}</span>
-        </Link>
+        <div className="mb-8 flex items-center justify-between">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-xs text-foreground/65 transition hover:text-foreground"
+          >
+            <ArrowLeft className="h-3.5 w-3.5 text-accent" />
+            <span>{dict.backToHome}</span>
+          </Link>
+          <ThemeToggle label={dict.themeToggle} />
+        </div>
 
-        <div className="rounded-3xl border border-white/15 bg-white/5 p-8 text-center backdrop-blur-xl">
-          <h1 className="text-2xl font-semibold text-white">
+        <div className="rounded-3xl border border-surface-border bg-surface-soft p-8 text-center backdrop-blur-xl">
+          <h1 className="text-2xl font-semibold text-foreground">
             {dict.myBookingsTitle}
           </h1>
-          <p className="mt-2 text-sm text-zinc-400">
+          <p className="mt-2 text-sm text-foreground/65">
             {dict.myBookingsLoginPrompt}
           </p>
           <div className="mt-6">
@@ -74,25 +79,28 @@ async function MyBookingsContent() {
 
   return (
     <div className="mx-auto min-h-screen max-w-4xl px-6 py-12">
-      <Link
-        href="/"
-        className="mb-8 inline-flex items-center gap-2 text-xs text-zinc-400 transition hover:text-white"
-      >
-        <ArrowLeft className="h-3.5 w-3.5 text-amber-300" />
-        <span>{dict.backToHome}</span>
-      </Link>
+      <div className="mb-8 flex items-center justify-between">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-xs text-foreground/65 transition hover:text-foreground"
+        >
+          <ArrowLeft className="h-3.5 w-3.5 text-accent" />
+          <span>{dict.backToHome}</span>
+        </Link>
+        <ThemeToggle label={dict.themeToggle} />
+      </div>
 
       <div>
-        <h1 className="text-2xl font-semibold text-white">
+        <h1 className="text-2xl font-semibold text-foreground">
           {dict.myBookingsTitle}
         </h1>
-        <p className="mt-1 text-sm text-zinc-400">
+        <p className="mt-1 text-sm text-foreground/65">
           {dict.myBookingsSubtitle} ({session.user.email})
         </p>
       </div>
 
       {inquiries.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 p-8 text-center text-sm text-zinc-400">
+        <div className="mt-8 rounded-2xl border border-surface-border bg-surface-soft p-8 text-center text-sm text-foreground/65">
           {dict.myBookingsEmpty}
         </div>
       ) : (
@@ -115,11 +123,11 @@ async function MyBookingsContent() {
             return (
               <div
                 key={inq.id}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/5 p-5"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-surface-border bg-surface-soft p-5"
               >
                 <div>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <h2 className="text-base font-semibold text-white">
+                    <h2 className="text-base font-semibold text-foreground">
                       {tourTitle}
                     </h2>
                     <span
@@ -129,9 +137,9 @@ async function MyBookingsContent() {
                     </span>
                   </div>
                   {tierLabel && (
-                    <p className="mt-1 text-xs text-amber-300">{tierLabel}</p>
+                    <p className="mt-1 text-xs text-accent">{tierLabel}</p>
                   )}
-                  <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-zinc-400">
+                  <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-foreground/65">
                     <span className="inline-flex items-center gap-1">
                       <Calendar className="h-3.5 w-3.5" />
                       {inq.preferredDate.toISOString().split("T")[0]}
@@ -145,7 +153,7 @@ async function MyBookingsContent() {
 
                 <Link
                   href={`/tours/${inq.tour.slug}`}
-                  className="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-medium text-white transition hover:bg-white/15"
+                  className="rounded-xl border border-surface-border bg-surface-soft px-3.5 py-2 text-xs font-medium text-foreground transition hover:bg-surface-hover"
                 >
                   {dict.viewTour}
                 </Link>
@@ -162,8 +170,8 @@ export default function MyBookingsPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-zinc-950">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-amber-300" />
+        <div className="flex min-h-screen items-center justify-center bg-background">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-surface-border border-t-accent" />
         </div>
       }
     >

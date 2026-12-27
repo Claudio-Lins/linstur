@@ -1,5 +1,7 @@
 "use client";
 
+// components/public/MyBookingsLoginPrompt.tsx
+
 import { signIn } from "@/lib/auth-client";
 
 export function MyBookingsLoginPrompt({ label }: { label: string }) {
@@ -14,7 +16,7 @@ export function MyBookingsLoginPrompt({ label }: { label: string }) {
     <button
       type="button"
       onClick={handleLogin}
-      className="inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200"
+      className="inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition hover:opacity-85"
     >
       <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
         <path

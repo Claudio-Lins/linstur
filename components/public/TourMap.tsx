@@ -1,5 +1,7 @@
 "use client";
 
+// components/public/TourMap.tsx
+
 import { useEffect, useRef } from "react";
 import "leaflet/dist/leaflet.css";
 import type * as LeafletTypes from "leaflet";
@@ -29,7 +31,7 @@ interface TourMapProps {
 function createCarouselElement(images: string[], altText: string): HTMLElement {
   const wrapper = document.createElement("div");
   wrapper.style.cssText =
-    "position:relative;width:100%;height:190px;border-radius:10px;overflow:hidden;margin-bottom:10px;background:#18181b;";
+    "position:relative;width:100%;height:190px;border-radius:10px;overflow:hidden;margin-bottom:10px;background:var(--background);";
 
   const img = document.createElement("img");
   img.src = images[0];
@@ -121,7 +123,7 @@ function buildPopupElement(stop: MapStopItem, stopPrefix: string): HTMLElement {
 
   const metaRow = document.createElement("div");
   metaRow.style.cssText =
-    "font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#fcd34d;margin-bottom:4px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;";
+    "font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;";
 
   const orderSpan = document.createElement("span");
   orderSpan.textContent = `${stopPrefix} ${stop.order}`;
@@ -132,7 +134,7 @@ function buildPopupElement(stop: MapStopItem, stopPrefix: string): HTMLElement {
     const durBadge = document.createElement("span");
     durBadge.textContent = `⏱ ${durationText}`;
     durBadge.style.cssText =
-      "display:inline-block;padding:1px 6px;border-radius:9999px;background:rgba(252,211,77,0.16);color:#fcd34d;font-weight:600;";
+      "display:inline-block;padding:1px 6px;border-radius:9999px;background:var(--accent-soft-bg);color:var(--accent);font-weight:600;";
     metaRow.appendChild(durBadge);
   }
   root.appendChild(metaRow);
@@ -140,14 +142,14 @@ function buildPopupElement(stop: MapStopItem, stopPrefix: string): HTMLElement {
   const titleEl = document.createElement("div");
   titleEl.textContent = stop.name;
   titleEl.style.cssText =
-    "font-size:16px;font-weight:600;color:#ffffff;margin-bottom:5px;line-height:1.3;";
+    "font-size:16px;font-weight:600;color:var(--foreground);margin-bottom:5px;line-height:1.3;";
   root.appendChild(titleEl);
 
   if (stop.shortDescription) {
     const descEl = document.createElement("div");
     descEl.textContent = stop.shortDescription;
     descEl.style.cssText =
-      "font-size:13px;line-height:1.45;color:#d4d4d8;";
+      "font-size:13px;line-height:1.45;color:var(--muted-foreground);";
     root.appendChild(descEl);
   }
 
@@ -155,7 +157,7 @@ function buildPopupElement(stop: MapStopItem, stopPrefix: string): HTMLElement {
     const feeEl = document.createElement("div");
     feeEl.textContent = `🎟 ${stop.formattedEntryFee}`;
     feeEl.style.cssText =
-      "margin-top:8px;display:inline-block;padding:3px 10px;border-radius:9999px;background:rgba(16,185,129,0.16);color:#6ee7b7;font-size:12px;font-weight:600;";
+      "margin-top:8px;display:inline-block;padding:3px 10px;border-radius:9999px;background:var(--success-soft-bg);color:var(--success);font-size:12px;font-weight:600;";
     root.appendChild(feeEl);
   }
 
@@ -290,7 +292,7 @@ export function TourMap({
   }, [selectedStopId, stops]);
 
   return (
-    <div className="relative h-full w-full min-h-[260px] bg-zinc-900">
+    <div className="relative h-full w-full min-h-[260px] bg-background">
       <div ref={containerRef} className="absolute inset-0 z-0" />
     </div>
   );

@@ -1,3 +1,4 @@
+// lib/i18n/dictionary.ts
 import type { SupportedLocale } from "@/lib/translations";
 
 export interface UiDictionary {
@@ -42,6 +43,7 @@ export interface UiDictionary {
   signedInAs: string;
   myBookings: string;
   signOutLabel: string;
+  themeToggle: string;
   myBookingsTitle: string;
   myBookingsSubtitle: string;
   myBookingsEmpty: string;
@@ -103,6 +105,7 @@ const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
     signedInAs: "Conectado como",
     myBookings: "Minhas Reservas",
     signOutLabel: "Sair",
+    themeToggle: "Alternar tema claro/escuro",
     myBookingsTitle: "Minhas Solicitações & Reservas",
     myBookingsSubtitle: "Acompanhe o estado dos seus pedidos na Linstour.",
     myBookingsEmpty: "Ainda não encontrámos solicitações associadas ao seu e-mail.",
@@ -170,6 +173,7 @@ const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
     signedInAs: "Signed in as",
     myBookings: "My Bookings",
     signOutLabel: "Sign out",
+    themeToggle: "Toggle light/dark theme",
     myBookingsTitle: "My Requests & Bookings",
     myBookingsSubtitle: "Track the status of your Linstour tour requests.",
     myBookingsEmpty: "No tour requests found for your email yet.",
@@ -237,6 +241,7 @@ const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
     signedInAs: "Conectado como",
     myBookings: "Mis Reservas",
     signOutLabel: "Salir",
+    themeToggle: "Cambiar tema claro/oscuro",
     myBookingsTitle: "Mis Solicitudes y Reservas",
     myBookingsSubtitle: "Siga el estado de sus solicitudes en Linstour.",
     myBookingsEmpty: "Aún no encontramos solicitudes asociadas a su correo.",

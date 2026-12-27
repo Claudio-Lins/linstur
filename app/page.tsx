@@ -1,3 +1,4 @@
+// app/page.tsx
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
@@ -117,6 +118,7 @@ async function HomeContent() {
         tagline={dict.brandTagline}
         myBookingsLabel={dict.myBookings}
         signOutLabel={dict.signOutLabel}
+        themeToggleLabel={dict.themeToggle}
         weather={lisbonWeather}
         locale={locale}
         currency={currency}
@@ -124,16 +126,16 @@ async function HomeContent() {
 
       <main className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 pb-16 pt-6">
         <div className="max-w-2xl">
-          <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+          <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
             {dict.heroTitle}
           </h1>
-          <p className="mt-3 text-base text-white/80 sm:text-lg">
+          <p className="mt-3 text-base text-foreground/80 sm:text-lg">
             {dict.heroSubtitle}
           </p>
         </div>
 
         <section className="mt-10">
-          <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
+          <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-foreground/70">
             {dict.toursHeading}
           </h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -194,8 +196,8 @@ export default function HomePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-zinc-950 text-white flex items-center justify-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-amber-300" />
+        <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-surface-border border-t-accent" />
         </div>
       }
     >

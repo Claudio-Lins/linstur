@@ -1,13 +1,90 @@
+/* app/globals.css */
 @import "tailwindcss";
 
+/* ALTERAÇÃO (tema claro/escuro): variante dark ligada ao atributo data-theme,
+   definido pelo script anti-flash em app/layout.tsx. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ALTERAÇÃO (tema claro/escuro): tokens semânticos do "vidro claro".
+   O tema claro é o padrão sem JavaScript; a primeira visita com JavaScript
+   segue o aparelho e a escolha manual fica guardada no navegador. */
 :root {
+  color-scheme: light;
+  --background: #faf8f3;
+  --foreground: #1c1917;
+  --muted-foreground: rgba(28, 25, 23, 0.74);
+  --surface: rgba(255, 255, 255, 0.66);
+  --surface-soft: rgba(255, 255, 255, 0.48);
+  --surface-strong: rgba(255, 255, 255, 0.82);
+  --surface-hover: rgba(255, 255, 255, 0.88);
+  --surface-border: rgba(28, 25, 23, 0.13);
+  --surface-border-strong: rgba(28, 25, 23, 0.26);
+  --accent: #b45309;
+  --accent-foreground: #ffffff;
+  --accent-soft-bg: rgba(180, 83, 9, 0.1);
+  --accent-soft-border: rgba(180, 83, 9, 0.34);
+  --success: #047857;
+  --success-soft-bg: rgba(5, 150, 105, 0.1);
+  --success-border: rgba(5, 150, 105, 0.34);
+  --danger: #be123c;
+  --info: #0369a1;
+  --info-soft-bg: rgba(2, 132, 199, 0.12);
+  --brand-pink: #be185d;
+  --footer-bg: rgba(250, 248, 243, 0.8);
+  --input-bg: rgba(255, 255, 255, 0.8);
+  --popup-bg: rgba(255, 255, 255, 0.95);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
   --background: #09090b;
   --foreground: #f4f4f5;
+  --muted-foreground: rgba(244, 244, 245, 0.76);
+  --surface: rgba(255, 255, 255, 0.1);
+  --surface-soft: rgba(255, 255, 255, 0.05);
+  --surface-strong: rgba(255, 255, 255, 0.15);
+  --surface-hover: rgba(255, 255, 255, 0.18);
+  --surface-border: rgba(255, 255, 255, 0.15);
+  --surface-border-strong: rgba(255, 255, 255, 0.32);
+  --accent: #fcd34d;
+  --accent-foreground: #09090b;
+  --accent-soft-bg: rgba(252, 211, 77, 0.1);
+  --accent-soft-border: rgba(252, 211, 77, 0.34);
+  --success: #6ee7b7;
+  --success-soft-bg: rgba(16, 185, 129, 0.12);
+  --success-border: rgba(52, 211, 153, 0.34);
+  --danger: #fb7185;
+  --info: #7dd3fc;
+  --info-soft-bg: rgba(14, 165, 233, 0.18);
+  --brand-pink: #f9a8d4;
+  --footer-bg: rgba(0, 0, 0, 0.55);
+  --input-bg: rgba(24, 24, 27, 0.9);
+  --popup-bg: rgba(15, 15, 18, 0.92);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-surface-strong: var(--surface-strong);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-border: var(--surface-border);
+  --color-surface-border-strong: var(--surface-border-strong);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft-bg: var(--accent-soft-bg);
+  --color-accent-soft-border: var(--accent-soft-border);
+  --color-success: var(--success);
+  --color-success-soft-bg: var(--success-soft-bg);
+  --color-success-border: var(--success-border);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-info-soft-bg: var(--info-soft-bg);
+  --color-brand-pink: var(--brand-pink);
+  --color-footer: var(--footer-bg);
+  --color-input: var(--input-bg);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -17,16 +94,37 @@ body {
   color: var(--foreground);
 }
 
+/* ALTERAÇÃO (tema claro/escuro): overlay da foto da home.
+   No claro, véu quente luminoso; no escuro, o gradiente preto original. */
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(250, 248, 243, 0.48),
+    rgba(250, 248, 243, 0.3) 45%,
+    rgba(244, 239, 231, 0.62)
+  );
+}
+
+[data-theme="dark"] .hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.6),
+    rgba(0, 0, 0, 0.4) 45%,
+    rgba(0, 0, 0, 0.8)
+  );
+}
+
 /* Custom Leaflet popup styling */
+/* ALTERAÇÃO (tema claro/escuro): popup do mapa segue os tokens do tema. */
 .linstour-popup .leaflet-popup-content-wrapper {
-  background: rgba(15, 15, 18, 0.9);
+  background: var(--popup-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--surface-border);
   border-radius: 14px;
-  color: #f4f4f5;
+  color: var(--foreground);
   padding: 4px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
 }
 
 .linstour-popup .leaflet-popup-content {
@@ -34,16 +132,31 @@ body {
 }
 
 .linstour-popup .leaflet-popup-tip {
-  background: rgba(15, 15, 18, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--popup-bg);
+  border: 1px solid var(--surface-border);
 }
 
 .linstour-popup .leaflet-popup-close-button {
-  color: rgba(255, 255, 255, 0.65) !important;
+  color: var(--muted-foreground) !important;
   font-size: 16px !important;
   padding: 6px 8px !important;
 }
 
 .linstour-popup .leaflet-popup-close-button:hover {
-  color: #ffffff !important;
+  color: var(--foreground) !important;
+}
+
+/* ALTERAÇÃO (correção): ícone do ThemeToggle por CSS direto no data-theme,
+   sem depender da ordem das variantes, e botão sólido para não sumir
+   sobre os tiles claros do mapa. */
+.theme-icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-icon-moon {
+  display: none;
 }
