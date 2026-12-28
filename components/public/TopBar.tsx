@@ -1,5 +1,6 @@
 // components/public/TopBar.tsx
 import Link from "next/link";
+import { BrandLogo } from "@/components/public/BrandLogo";
 import type { WeatherInfo } from "@/lib/services/weather";
 import type { SupportedLocale } from "@/lib/translations";
 import type { SupportedCurrency } from "@/lib/services/currency";
@@ -31,10 +32,10 @@ export function TopBar({
     <header className="relative z-20 mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-4 sm:px-6 sm:py-5 lg:flex-row lg:items-center lg:justify-between">
       <div className="flex items-center justify-between gap-3">
         <Link href="/" className="group flex items-center gap-2.5 sm:gap-3">
-          <img
-            src="/logos/linstur_lg_07.png"
+          {/* Logo via BrandLogo (next/image) */}
+          <BrandLogo
             alt="LinsTur Portugal"
-            className="h-11 w-auto transition group-hover:scale-105 sm:h-12"
+            className="h-11 w-11 transition group-hover:scale-105 sm:h-12 sm:w-12"
           />
           <div>
             <span className="hidden text-[11px] font-medium tracking-wide text-foreground/80 sm:block">

@@ -1,5 +1,6 @@
 // components/public/SiteFooter.tsx
 import { Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { BrandLogo } from "@/components/public/BrandLogo";
 import type { ResolvedSiteSettings } from "@/lib/site-settings";
 import type { UiDictionary } from "@/lib/i18n/dictionary";
 
@@ -18,11 +19,7 @@ export function SiteFooter({ settings, dict }: SiteFooterProps) {
         {/* Identificação da empresa */}
         <div className="space-y-3">
           <div className="flex items-center gap-3">
-            <img
-              src="/logos/linstur_lg_07.png"
-              alt={settings.companyName}
-              className="h-10 w-auto"
-            />
+            <BrandLogo alt={settings.companyName} className="h-10 w-10" />
             <div>
               <p className="text-sm font-semibold text-foreground">
                 {settings.companyName}

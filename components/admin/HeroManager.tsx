@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2 } from "lucide-react";
 import { MediaUploadField } from "@/components/admin/MediaUploadField";
@@ -122,11 +123,16 @@ export function HeroManager({ initialImages }: { initialImages: AdminHeroItem[] 
             key={item.id}
             className="overflow-hidden rounded-2xl border border-white/10 bg-white/5"
           >
-            <img
-              src={item.imageUrl}
-              alt={item.title ?? "Hero"}
-              className="h-44 w-full object-cover"
-            />
+            <div className="relative h-44 w-full">
+              <Image
+                src={item.imageUrl}
+                alt={item.title ?? "Hero"}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                unoptimized
+                className="object-cover"
+              />
+            </div>
             <div className="flex items-center justify-between p-4">
               <div className="min-w-0">
                 <div className="truncate text-sm font-medium text-white">

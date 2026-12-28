@@ -3,6 +3,7 @@
 // components/public/HeroBackground.tsx
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { MapPin } from "lucide-react";
 
 export interface HeroSlide {
@@ -38,12 +39,21 @@ export function HeroBackground({ slides }: HeroBackgroundProps) {
       {slides.map((slide, idx) => (
         <div
           key={slide.id}
-          className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out ${
+          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
             idx === activeIndex ? "opacity-100 scale-100" : "opacity-0 scale-105"
           }`}
-          style={{ backgroundImage: `url(${slide.imageUrl})` }}
           aria-hidden={idx !== activeIndex}
-        />
+        >
+          {/* Hero via next/image (antes: background CSS com o arquivo inteiro) */}
+          <Image
+            src={slide.imageUrl}
+            alt=""
+            fill
+            sizes="100vw"
+            priority={idx === 0}
+            className="object-cover object-center"
+          />
+        </div>
       ))}
 
       {/* Gradiente minimalista para garantir legibilidade sobre qualquer foto */}

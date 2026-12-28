@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ChangeEvent } from "react";
+import Image from "next/image";
 import { Plus, Upload, X } from "lucide-react";
 import type { MediaFolder } from "@/lib/storage";
 import { compressImageForUpload } from "@/lib/client-image";
@@ -93,10 +94,13 @@ export function MultiMediaUploadField({
               key={`${url}-${idx}`}
               className="group relative h-16 w-24 overflow-hidden rounded-lg border border-white/15 bg-zinc-900"
             >
-              <img
+              <Image
                 src={url}
                 alt={`Foto ${idx + 1}`}
-                className="h-full w-full object-cover"
+                fill
+                sizes="96px"
+                unoptimized
+                className="object-cover"
               />
               <button
                 type="button"

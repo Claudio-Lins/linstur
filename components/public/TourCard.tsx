@@ -1,4 +1,5 @@
 // components/public/TourCard.tsx
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 
@@ -31,10 +32,12 @@ export function TourCard({
       className="group flex flex-col overflow-hidden rounded-3xl border border-surface-border bg-surface shadow-2xl backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-surface-border-strong hover:bg-surface-hover"
     >
       <div className="relative h-48 w-full overflow-hidden">
-        <img
+        <Image
           src={coverImageUrl}
           alt={title}
-          className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover transition duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
         <div className="absolute bottom-3 left-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">

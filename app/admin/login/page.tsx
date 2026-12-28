@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { Lock } from "lucide-react";
 import { signIn } from "@/lib/auth-client";
@@ -51,10 +52,13 @@ export default function AdminLoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-zinc-950 px-4">
       <div className="w-full max-w-md rounded-3xl border border-white/15 bg-white/5 p-8 shadow-2xl backdrop-blur-xl">
         <div className="mb-6 flex items-center gap-3">
-          <img
-            src="/logos/linstur_lg_07.png"
+          <Image
+            src="/logos/linstur_pos_lg_00.png"
             alt="LinsTur"
-            className="h-12 w-auto"
+            width={96}
+            height={96}
+            sizes="48px"
+            className="h-12 w-12 object-contain"
           />
           <div>
             <h1 className="text-lg font-semibold text-white">LinsTur CMS</h1>

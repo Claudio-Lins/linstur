@@ -88,7 +88,7 @@ async function HomeContent() {
     "@type": "TravelAgency",
     name: settings.companyName,
     url: "https://www.linstur.com",
-    logo: "https://www.linstur.com/logos/linstur_lg_07.png",
+    logo: "https://www.linstur.com/logos/linstur_pos_lg_00.png",
     description: settings.aboutText || dict.heroSubtitle,
     ...(settings.contactEmail ? { email: settings.contactEmail } : {}),
     ...(settings.phoneDisplay ? { telephone: settings.phoneDisplay } : {}),

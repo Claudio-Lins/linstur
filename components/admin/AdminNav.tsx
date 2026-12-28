@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -37,10 +38,13 @@ export function AdminNav({ userEmail }: { userEmail: string }) {
     <aside className="flex w-full flex-col justify-between border-b border-white/10 bg-zinc-900/60 p-5 md:w-64 md:shrink-0 md:border-b-0 md:border-r">
       <div>
         <div className="mb-6 flex items-center gap-2.5">
-          <img
-            src="/logos/linstur_lg_07.png"
+          <Image
+            src="/logos/linstur_pos_lg_00.png"
             alt="LinsTur"
-            className="h-10 w-auto"
+            width={80}
+            height={80}
+            sizes="40px"
+            className="h-10 w-10 object-contain"
           />
           <span className="text-sm font-semibold text-white">CMS</span>
         </div>
