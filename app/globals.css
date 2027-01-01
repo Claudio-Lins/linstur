@@ -146,6 +146,18 @@ body {
   color: var(--foreground) !important;
 }
 
+/* ALTERAÇÃO (QA popup mapa 01/01/2027): altura responsiva da foto do carrossel.
+   Mantém 260px no desktop (lg+) e reduz no mobile para caber dentro do mapa (44vh). */
+.linstour-popup-carousel {
+  height: 260px;
+}
+
+@media (max-width: 1023px) {
+  .linstour-popup-carousel {
+    height: clamp(115px, 17vh, 145px);
+  }
+}
+
 /* ALTERAÇÃO (correção): ícone do ThemeToggle por CSS direto no data-theme,
    sem depender da ordem das variantes, e botão sólido para não sumir
    sobre os tiles claros do mapa. */

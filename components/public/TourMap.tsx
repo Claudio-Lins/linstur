@@ -30,14 +30,17 @@ interface TourMapProps {
 
 function createCarouselElement(images: string[], altText: string): HTMLElement {
   const wrapper = document.createElement("div");
+  // ALTERAÇÃO (01/01/2027): altura controlada por .linstour-popup-carousel (260px desktop, responsiva no mobile)
+  wrapper.className = "linstour-popup-carousel";
   wrapper.style.cssText =
-    "position:relative;width:100%;height:190px;border-radius:10px;overflow:hidden;margin-bottom:10px;background:var(--background);";
+    "position:relative;width:100%;border-radius:10px;overflow:hidden;margin-bottom:10px;background:var(--background);";
 
   const img = document.createElement("img");
   img.src = images[0];
   img.alt = altText;
+  // Corte mais natural: ancora o enquadramento acima do centro (torres/céu)
   img.style.cssText =
-    "width:100%;height:100%;object-fit:cover;display:block;transition:opacity 0.2s;";
+    "width:100%;height:100%;object-fit:cover;object-position:center 32%;display:block;transition:opacity 0.2s;";
   wrapper.appendChild(img);
 
   if (images.length <= 1) {
@@ -107,8 +110,9 @@ function createCarouselElement(images: string[], altText: string): HTMLElement {
 
 function buildPopupElement(stop: MapStopItem, stopPrefix: string): HTMLElement {
   const root = document.createElement("div");
+  // Popup mais largo para a foto respirar: 340px/74vw -> 440px/86vw
   root.style.cssText =
-    "width:min(340px, 74vw);font-family:sans-serif;";
+    "width:min(440px, 86vw);font-family:sans-serif;";
 
   const images =
     stop.imageUrls.length > 0
@@ -229,14 +233,17 @@ export function TourMap({
           popupAnchor: [0, -16],
         });
 
+        const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
         const marker = L.marker([stop.latitude, stop.longitude], { icon })
           .addTo(map)
           .bindPopup(buildPopupElement(stop, stopPrefix), {
             className: "linstour-popup",
-            maxWidth: 380,
-            minWidth: 260,
-            autoPanPaddingTopLeft: [40, 80],
-            autoPanPaddingBottomRight: [40, 40],
+            // Limites do popup acompanhando a foto maior: 380/260 -> 480/300
+            maxWidth: 480,
+            minWidth: 300,
+            // ALTERAÇÃO (QA popup mapa 01/01/2027): folga maior no topo desktop para não ficar atrás da barra flutuante
+            autoPanPaddingTopLeft: isDesktop ? [24, 96] : [16, 12],
+            autoPanPaddingBottomRight: isDesktop ? [24, 24] : [16, 12],
           });
 
         marker.on("click", () => {
@@ -258,6 +265,18 @@ export function TourMap({
 
       resizeObserver = new ResizeObserver(() => {
         map.invalidateSize();
+        const desktopNow = window.matchMedia("(min-width: 1024px)").matches;
+        for (const m of currentMarkers.values()) {
+          const popup = m.getPopup();
+          if (popup) {
+            popup.options.autoPanPaddingTopLeft = desktopNow
+              ? [24, 96]
+              : [16, 12];
+            popup.options.autoPanPaddingBottomRight = desktopNow
+              ? [24, 24]
+              : [16, 12];
+          }
+        }
       });
       resizeObserver.observe(containerRef.current);
     });
@@ -285,10 +304,27 @@ export function TourMap({
       m.setZIndexOffset(id === selectedStopId ? 1000 : 0);
     }
 
-    map.flyTo([target.latitude, target.longitude], 13, {
-      duration: 0.8,
+    // ALTERAÇÃO (QA popup mapa 01/01/2027): desloca o centro do mapa para cima
+    // para que o marcador fique mais baixo e o popup alto não fique atrás da barra
+    // flutuante (desktop) nem cortado fora do mapa (mobile).
+    const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
+    const targetZoom = Math.max(map.getZoom(), 13);
+    const verticalOffset = isDesktop ? 180 : 150;
+    const targetPoint = map.project(
+      [target.latitude, target.longitude],
+      targetZoom,
+    );
+    const offsetLatLng = map.unproject(
+      [targetPoint.x, targetPoint.y - verticalOffset],
+      targetZoom,
+    );
+
+    map.flyTo(offsetLatLng, targetZoom, {
+      duration: 0.6,
     });
-    marker.openPopup();
+    if (!marker.isPopupOpen()) {
+      marker.openPopup();
+    }
   }, [selectedStopId, stops]);
 
   return (
