@@ -1,8 +1,10 @@
+// app/api/admin/upload/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminSession } from "@/lib/auth-guard";
 import { uploadMediaFile, type MediaFolder } from "@/lib/storage";
 
-const ALLOWED_FOLDERS = new Set<MediaFolder>(["hero", "tours", "stops"]);
+// ALTERAÇÃO (02/01/2027): permite upload na pasta "car" (fotos do carro)
+const ALLOWED_FOLDERS = new Set<MediaFolder>(["hero", "tours", "stops", "car"]);
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 
 export async function POST(request: NextRequest): Promise<NextResponse> {

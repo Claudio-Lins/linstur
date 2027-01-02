@@ -1,6 +1,8 @@
+// lib/storage.ts
 import { del, put } from "@vercel/blob";
 
-export type MediaFolder = "hero" | "tours" | "stops";
+// ALTERAÇÃO (02/01/2027): adiciona pasta "car" para fotos do carro (CMS)
+export type MediaFolder = "hero" | "tours" | "stops" | "car";
 
 /**
  * Faz upload de um arquivo de imagem para o Vercel Blob.

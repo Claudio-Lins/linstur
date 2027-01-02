@@ -105,6 +105,20 @@ model HeroImage {
   @@map("hero_image")
 }
 
+// ALTERAÇÃO (02/01/2027): fotos do carro geridas no CMS (seção "Seu carro")
+model CarImage {
+  id        String   @id @default(cuid())
+  imageUrl  String
+  caption   String?
+  order     Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive, order])
+  @@map("car_image")
+}
+
 model Tour {
   id            String            @id @default(cuid())
   slug          String            @unique

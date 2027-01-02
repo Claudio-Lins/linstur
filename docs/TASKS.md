@@ -24,6 +24,14 @@
 - [x] `components/public/TourMap.tsx`: foto `190px -> 260px` (desktop), `object-position: center 32%`, popup `min(440px, 86vw)`, Leaflet `maxWidth: 480` / `minWidth: 300`
 - [x] Correção pós-QA: altura responsiva no mobile via `.linstour-popup-carousel` em `app/globals.css` (`clamp(115px, 17vh, 145px)` em `< 1024px`, `260px` em `lg+`), `autoPanPaddingTopLeft` dinâmico e deslocamento vertical no `flyTo` (`180px` desktop / `150px` mobile)
 - [x] Validar no Mac: `bun run lint` (0 erros/warnings), `bun run build` (27/27 rotas) e QA visual 8/8 aprovado em `/tours/lisboa-fatima-obidos` (desktop e mobile, claro e escuro, Santuário e Batalha, 0 erros de console)
+- [x] Commit e deploy (01/01/2027, `09da5d9`, `https://www.linstur.com`, verificado em produção)
+
+## Seção "Seu carro" + CMS `/admin/car` (02/01/2027)
+
+- [x] Banco: `bun run db:generate` e `bun run db:push` (tabela `car_image` criada no Supabase, demais tabelas intactas)
+- [x] Correção no build: adicionado `"car"` em `MediaFolder` (`lib/storage.ts`) e `ALLOWED_FOLDERS` (`app/api/admin/upload/route.ts`)
+- [x] Validar no Mac: `bun run lint` (0 erros/warnings) e `bun run build` (29/29 rotas)
+- [x] QA em `http://localhost:3000`: Home com 4 placeholders (claro/escuro, desktop/mobile, 0 erros); `/admin/car` abre, adiciona foto com legenda e aparece na Home, ocultar esconde da Home e remover restaura placeholders; foto de teste removida
 - [ ] Commit e deploy só após aprovação do Claudio
 
 ## Pendências conhecidas

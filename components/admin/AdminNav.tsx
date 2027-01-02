@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Car,
   ExternalLink,
   Image as ImageIcon,
   Inbox,
@@ -19,6 +20,7 @@ const NAV_ITEMS = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/tours", label: "Passeios", icon: Map },
   { href: "/admin/hero", label: "Imagens Hero", icon: ImageIcon },
+  { href: "/admin/car", label: "Fotos do Carro", icon: Car },
   { href: "/admin/inquiries", label: "Solicitações", icon: Inbox },
   { href: "/admin/testimonials", label: "Depoimentos", icon: MessageSquareQuote },
   { href: "/admin/settings", label: "Configurações", icon: Settings },

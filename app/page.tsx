@@ -12,6 +12,7 @@ import { HeroBackground, type HeroSlide } from "@/components/public/HeroBackgrou
 import { TopBar } from "@/components/public/TopBar";
 import { TourCard } from "@/components/public/TourCard";
 import { FeaturedTestimonials } from "@/components/public/FeaturedTestimonials";
+import { CarSection } from "@/components/public/CarSection";
 import { AboutTrustSection } from "@/components/public/AboutTrustSection";
 import { SiteFooter } from "@/components/public/SiteFooter";
 import { WhatsAppFloatingButton } from "@/components/public/WhatsAppFloatingButton";
@@ -44,6 +45,7 @@ async function HomeContent() {
 
   const [
     heroImages,
+    carImages,
     tours,
     featuredTestimonials,
     ratesPayload,
@@ -51,6 +53,11 @@ async function HomeContent() {
     settings,
   ] = await Promise.all([
     prisma.heroImage.findMany({
+      where: { isActive: true },
+      orderBy: { order: "asc" },
+    }),
+    // ALTERAÇÃO (02/01/2027): fotos do carro geridas no CMS
+    prisma.carImage.findMany({
       where: { isActive: true },
       orderBy: { order: "asc" },
     }),
@@ -172,6 +179,9 @@ async function HomeContent() {
             })}
           </div>
         </section>
+
+        {/* ALTERAÇÃO (02/01/2027): seção do carro entre passeios e depoimentos */}
+        <CarSection dict={dict} images={carImages} />
 
         <FeaturedTestimonials
           heading={dict.featuredTestimonials}

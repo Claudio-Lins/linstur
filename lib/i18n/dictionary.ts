@@ -56,6 +56,13 @@ export interface UiDictionary {
   whatsappFloatingLabel: string;
   whatsappDefaultMessage: string;
   whatsappTourMessagePrefix: string;
+  carHeading: string;
+  carIntro: string;
+  carPhotoSoon: string;
+  carFeatureElectric: string;
+  carFeatureGuests: string;
+  carFeatureRoof: string;
+  carFeatureLuggage: string;
   contactHeading: string;
   policiesHeading: string;
   followInstagram: string;
@@ -121,6 +128,14 @@ const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
       "Olá! Gostaria de saber mais sobre os passeios privativos da LinsTur em Portugal.",
     whatsappTourMessagePrefix:
       "Olá! Gostaria de informações sobre o passeio:",
+    carHeading: "Seu carro nos passeios",
+    carIntro:
+      "Você viaja em um SUV 100% elétrico, silencioso e com teto panorâmico, com espaço de verdade para a família e para as malas. O mesmo carro, o mesmo anfitrião, do embarque ao retorno.",
+    carPhotoSoon: "Foto em breve",
+    carFeatureElectric: "100% elétrico e silencioso",
+    carFeatureGuests: "Até 4 passageiros",
+    carFeatureRoof: "Teto panorâmico",
+    carFeatureLuggage: "Espaço para as malas",
     contactHeading: "Contato Direto",
     policiesHeading: "Garantias & Pagamento",
     followInstagram: "Siga no Instagram",
@@ -189,6 +204,14 @@ const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
       "Hello! I would like to know more about LinsTur private tours in Portugal.",
     whatsappTourMessagePrefix:
       "Hello! I would like more information about the tour:",
+    carHeading: "Your car on tour",
+    carIntro:
+      "You travel in a fully electric, quiet SUV with a panoramic roof and real room for the family and the luggage. Same car, same host, from pickup to drop-off.",
+    carPhotoSoon: "Photo coming soon",
+    carFeatureElectric: "Fully electric and quiet",
+    carFeatureGuests: "Up to 4 guests",
+    carFeatureRoof: "Panoramic roof",
+    carFeatureLuggage: "Room for your luggage",
     contactHeading: "Direct Contact",
     policiesHeading: "Guarantees & Payment",
     followInstagram: "Follow on Instagram",
@@ -257,6 +280,14 @@ const DICTIONARIES: Record<SupportedLocale, UiDictionary> = {
       "¡Hola! Me gustaría saber más sobre los tours privados de LinsTur en Portugal.",
     whatsappTourMessagePrefix:
       "¡Hola! Me gustaría información sobre el tour:",
+    carHeading: "Su coche en los tours",
+    carIntro:
+      "Viaja en un SUV 100% eléctrico, silencioso y con techo panorámico, con espacio de verdad para la familia y las maletas. El mismo coche, el mismo anfitrión, de la recogida al regreso.",
+    carPhotoSoon: "Foto próximamente",
+    carFeatureElectric: "100% eléctrico y silencioso",
+    carFeatureGuests: "Hasta 4 pasajeros",
+    carFeatureRoof: "Techo panorámico",
+    carFeatureLuggage: "Espacio para las maletas",
     contactHeading: "Contacto Directo",
     policiesHeading: "Garantías y Pago",
     followInstagram: "Seguir en Instagram",
